@@ -1,0 +1,2839 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagnostic transformation managériale — Version consultant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800;900&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --c-confiance: #A3A2F4;
+  --c-confiance-light: #E0DFFB;
+  --c-plaisir: #5353BC;
+  --c-plaisir-light: #DDDDF1;
+  --c-responsabilisation: #F8412E;
+  --c-responsabilisation-light: #FDD9D4;
+  --c-collaboration: #23A06A;
+  --c-collaboration-light: #C5E6D5;
+  --c-curiosite: #F7CF0D;
+  --c-curiosite-light: #FDF1B5;
+  --c-creativite: #FF6A00;
+  --c-creativite-light: #FFD7BB;
+  --c-text: #1A1A1A;
+  --c-text-muted: #666;
+  --c-bg: #FAFAF7;
+  --c-card: #FFFFFF;
+  --c-border: #E8E5DC;
+  --font-display: 'Bricolage Grotesque', 'Mulish', system-ui, sans-serif;
+  --font-body: 'Mulish', system-ui, -apple-system, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  color: var(--c-text);
+  background: var(--c-bg);
+  line-height: 1.55;
+  font-size: 16px;
+}
+
+.title-font {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.app {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 32px 24px 80px;
+}
+
+/* ---------- HEADER ---------- */
+.header {
+  text-align: center;
+  margin-bottom: 40px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--c-border);
+}
+
+.header-eyebrow {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--c-text-muted);
+  margin-bottom: 16px;
+}
+
+.header h1 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(28px, 4vw, 40px);
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+  margin-bottom: 16px;
+  color: var(--c-text);
+}
+
+.header p {
+  font-size: 16px;
+  color: var(--c-text-muted);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.author {
+  margin-top: 20px;
+  font-size: 13px;
+  color: var(--c-text-muted);
+}
+
+.author strong {
+  color: var(--c-text);
+  font-weight: 700;
+}
+
+/* ---------- INTRO ---------- */
+.intro-card {
+  background: var(--c-card);
+  border: 1px solid var(--c-border);
+  border-radius: 12px;
+  padding: 28px;
+  margin-bottom: 24px;
+}
+
+.intro-card h2 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 20px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.intro-card p {
+  margin-bottom: 14px;
+  color: #333;
+}
+
+.intro-card p:last-child { margin-bottom: 0; }
+
+.intro-card strong { font-weight: 700; }
+
+/* ---------- PROGRESS ---------- */
+.progress-bar {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 28px;
+  padding: 0 4px;
+}
+
+.progress-step {
+  flex: 1;
+  height: 6px;
+  background: var(--c-border);
+  border-radius: 3px;
+  transition: background 0.3s;
+}
+
+.progress-step.active { opacity: 1; }
+.progress-step.completed { opacity: 1; }
+.progress-step.upcoming { opacity: 0.3; }
+
+/* ---------- CARD CATEGORY ---------- */
+.category-card {
+  background: var(--c-card);
+  border: 1px solid var(--c-border);
+  border-radius: 16px;
+  padding: 36px;
+  margin-bottom: 24px;
+}
+
+.category-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.category-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  border-radius: 24px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--c-text);
+}
+
+.category-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.12);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.category-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 28px;
+  text-transform: uppercase;
+  line-height: 1;
+  margin-bottom: 12px;
+}
+
+.category-description {
+  color: var(--c-text-muted);
+  font-size: 15px;
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--c-border);
+}
+
+/* ---------- QUESTIONS ---------- */
+.question {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 18px 20px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.question:hover {
+  background: rgba(0,0,0,0.025);
+}
+
+.question.checked {
+  background: rgba(0,0,0,0.03);
+}
+
+.question input[type="checkbox"] {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  margin-top: 2px;
+  cursor: pointer;
+  accent-color: var(--accent, #4D5BC9);
+}
+
+.question-content { flex: 1; }
+
+.question-label {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 17px;
+  margin-bottom: 6px;
+  color: var(--c-text);
+  letter-spacing: -0.01em;
+}
+
+.question-text {
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 400;
+  color: #2C2C2A;
+  line-height: 1.6;
+}
+
+/* ---------- NAVIGATION ---------- */
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.btn {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 14px;
+  padding: 14px 28px;
+  border-radius: 10px;
+  border: 1.5px solid var(--c-text);
+  background: transparent;
+  color: var(--c-text);
+  cursor: pointer;
+  transition: all 0.15s;
+  letter-spacing: 0.02em;
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--c-text);
+  color: white;
+}
+
+.btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--c-text);
+  color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #000;
+  border-color: #000;
+}
+
+.score-indicator {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 18px;
+  color: var(--c-text-muted);
+}
+
+.score-indicator strong {
+  color: var(--c-text);
+  font-size: 24px;
+}
+
+/* ---------- RESULTS ---------- */
+.results {
+  display: none;
+}
+
+.results.active { display: block; }
+
+.result-hero {
+  text-align: center;
+  padding: 40px 20px 32px;
+  background: var(--c-card);
+  border: 1px solid var(--c-border);
+  border-radius: 16px;
+  margin-bottom: 24px;
+}
+
+.result-hero-eyebrow {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--c-text-muted);
+  margin-bottom: 12px;
+}
+
+.result-score-big {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 88px;
+  line-height: 0.95;
+  margin-bottom: 12px;
+  background: linear-gradient(135deg, #1A1A1A 0%, #555 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.result-score-big span {
+  font-size: 32px;
+  color: var(--c-text-muted);
+  -webkit-text-fill-color: var(--c-text-muted);
+}
+
+.result-verdict {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 22px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.result-summary {
+  color: var(--c-text-muted);
+  font-size: 15px;
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+@media (max-width: 720px) {
+  .results-grid { grid-template-columns: 1fr; }
+}
+
+.radar-container {
+  background: var(--c-card);
+  border: 1px solid var(--c-border);
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.radar-container h3,
+.scores-container h3 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 16px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.scores-container {
+  background: var(--c-card);
+  border: 1px solid var(--c-border);
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.score-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--c-border);
+}
+
+.score-row:last-child { border-bottom: none; }
+
+.score-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.score-name {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.score-value {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 20px;
+  min-width: 50px;
+  text-align: right;
+}
+
+.diagnostic-block {
+  background: var(--c-card);
+  border: 1px solid var(--c-border);
+  border-radius: 16px;
+  padding: 28px;
+  margin-bottom: 24px;
+}
+
+.diagnostic-block h3 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 18px;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.diagnostic-row {
+  display: flex;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--c-border);
+  align-items: flex-start;
+}
+
+.diagnostic-row:last-child { border-bottom: none; }
+
+.diagnostic-bar-container {
+  flex-shrink: 0;
+  width: 130px;
+}
+
+.diagnostic-bar-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 6px;
+  color: var(--c-text);
+}
+
+.diagnostic-bar-track {
+  height: 8px;
+  background: var(--c-border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.diagnostic-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.6s ease-out;
+}
+
+.diagnostic-text {
+  flex: 1;
+  font-size: 14px;
+  color: #333;
+  line-height: 1.55;
+}
+
+.diagnostic-text strong {
+  font-weight: 700;
+}
+
+.cta-block {
+  background: linear-gradient(135deg, #1A1A1A 0%, #2C2C2A 100%);
+  color: white;
+  border-radius: 16px;
+  padding: 36px;
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.cta-block h3 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 24px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.cta-block p {
+  color: #DDD;
+  margin-bottom: 24px;
+  max-width: 480px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.cta-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-cta {
+  background: white;
+  color: #1A1A1A;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 10px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: transform 0.15s;
+  letter-spacing: 0.02em;
+}
+
+.btn-cta:hover { transform: translateY(-2px); }
+
+.btn-cta-outline {
+  background: transparent;
+  color: white;
+  border: 1.5px solid white;
+}
+
+.restart-link {
+  text-align: center;
+  margin-top: 24px;
+}
+
+.restart-link a {
+  color: var(--c-text-muted);
+  font-size: 13px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ---------- DETAILED ANALYSIS ---------- */
+.profile-card {
+  background: var(--c-card);
+  border: 1px solid var(--c-border);
+  border-radius: 16px;
+  padding: 32px;
+  margin-bottom: 24px;
+  border-left: 6px solid var(--c-text);
+}
+
+.profile-card .eyebrow {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--c-text-muted);
+  margin-bottom: 12px;
+}
+
+.profile-card h3 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 26px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+
+.profile-card p {
+  font-size: 15px;
+  color: #2C2C2A;
+  line-height: 1.65;
+  margin-bottom: 12px;
+}
+
+.profile-card p:last-child { margin-bottom: 0; }
+
+.profile-meta {
+  display: flex;
+  gap: 32px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--c-border);
+  flex-wrap: wrap;
+}
+
+.profile-meta-item {
+  flex: 1;
+  min-width: 200px;
+}
+
+.profile-meta-item .label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--c-text-muted);
+  margin-bottom: 6px;
+}
+
+.profile-meta-item .value {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 16px;
+}
+
+/* ---------- DETAIL CERCLE ---------- */
+.detail-cercle {
+  background: var(--c-card);
+  border: 1px solid var(--c-border);
+  border-radius: 16px;
+  padding: 32px;
+  margin-bottom: 20px;
+  border-left: 6px solid var(--accent, #1A1A1A);
+}
+
+.detail-cercle-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--c-border);
+}
+
+.detail-cercle-num {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 24px;
+  color: white;
+}
+
+.detail-cercle-title-block { flex: 1; }
+
+.detail-cercle-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 22px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  letter-spacing: -0.01em;
+}
+
+.detail-cercle-score-line {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.detail-cercle-score {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 28px;
+}
+
+.detail-cercle-level {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 4px;
+  color: white;
+}
+
+.detail-section {
+  margin-bottom: 22px;
+}
+
+.detail-section:last-child { margin-bottom: 0; }
+
+.detail-section h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 10px;
+  color: var(--c-text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.detail-section h4::before {
+  content: '';
+  display: inline-block;
+  width: 4px;
+  height: 14px;
+  background: var(--accent, #1A1A1A);
+  border-radius: 2px;
+}
+
+.detail-section p {
+  font-size: 14.5px;
+  color: #2C2C2A;
+  line-height: 1.65;
+  margin-bottom: 8px;
+}
+
+.detail-section ul {
+  margin-left: 0;
+  list-style: none;
+  padding: 0;
+}
+
+.detail-section ul li {
+  font-size: 14.5px;
+  color: #2C2C2A;
+  line-height: 1.55;
+  padding-left: 22px;
+  position: relative;
+  margin-bottom: 8px;
+}
+
+.detail-section ul li::before {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 9px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent, #1A1A1A);
+}
+
+.gap-list {
+  background: rgba(0,0,0,0.02);
+  border-radius: 8px;
+  padding: 14px 18px;
+}
+
+.gap-item {
+  font-size: 14px;
+  padding: 8px 0;
+  border-bottom: 1px dashed rgba(0,0,0,0.1);
+}
+
+.gap-item:last-child { border-bottom: none; }
+
+.gap-item strong {
+  color: var(--accent, #1A1A1A);
+  font-weight: 700;
+}
+
+.gap-item .interp {
+  color: var(--c-text-muted);
+  font-size: 13px;
+  font-style: italic;
+  margin-top: 4px;
+}
+
+/* ---------- CORRELATIONS ---------- */
+.correlations-block {
+  background: var(--c-card);
+  border: 1px solid var(--c-border);
+  border-radius: 16px;
+  padding: 32px;
+  margin-bottom: 24px;
+}
+
+.correlations-block h3 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 20px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.correlations-block .subtitle {
+  color: var(--c-text-muted);
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+
+.correlation-card {
+  display: flex;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid var(--c-border);
+  border-radius: 10px;
+  margin-bottom: 12px;
+  background: rgba(0,0,0,0.015);
+}
+
+.correlation-card.alert { border-left: 4px solid #F8412E; }
+.correlation-card.warning { border-left: 4px solid #F7CF0D; }
+.correlation-card.info { border-left: 4px solid #5353BC; }
+
+.correlation-icon {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 14px;
+  color: white;
+}
+
+.correlation-content { flex: 1; }
+
+.correlation-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin-bottom: 4px;
+}
+
+.correlation-text {
+  font-size: 14px;
+  color: #2C2C2A;
+  line-height: 1.55;
+}
+
+/* ---------- ACTION PLAN ---------- */
+.action-plan {
+  background: var(--c-card);
+  border: 1px solid var(--c-border);
+  border-radius: 16px;
+  padding: 32px;
+  margin-bottom: 24px;
+}
+
+.action-plan > h3 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 22px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.action-plan > .subtitle {
+  color: var(--c-text-muted);
+  font-size: 14px;
+  margin-bottom: 28px;
+}
+
+.priority-block {
+  margin-bottom: 28px;
+}
+
+.priority-block:last-child { margin-bottom: 0; }
+
+.priority-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.priority-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 20px;
+  color: white;
+  flex-shrink: 0;
+}
+
+.priority-badge.p1 { background: #F8412E; }
+.priority-badge.p2 { background: #FF6A00; }
+.priority-badge.p3 { background: #5353BC; }
+
+.priority-title-block { flex: 1; }
+
+.priority-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin-bottom: 2px;
+}
+
+.priority-timeframe {
+  font-size: 12px;
+  color: var(--c-text-muted);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.priority-actions {
+  padding-left: 58px;
+}
+
+.action-item {
+  padding: 10px 14px;
+  margin-bottom: 8px;
+  background: rgba(0,0,0,0.02);
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.55;
+  border-left: 3px solid var(--accent, #1A1A1A);
+}
+
+.action-item strong {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--c-text);
+}
+
+.action-item .meta {
+  display: block;
+  font-size: 12px;
+  color: var(--c-text-muted);
+  margin-top: 4px;
+  font-style: italic;
+}
+
+/* ---------- INTERVENTION ---------- */
+.intervention-block {
+  background: linear-gradient(135deg, #1A1A1A 0%, #2C2C2A 100%);
+  color: white;
+  border-radius: 16px;
+  padding: 36px;
+  margin-bottom: 24px;
+}
+
+.intervention-block h3 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 22px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.intervention-block > .subtitle {
+  color: #BBB;
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+
+.intervention-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.intervention-card {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+
+.intervention-card .format {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: white;
+  margin-bottom: 6px;
+}
+
+.intervention-card .duration {
+  font-size: 11px;
+  color: #999;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.intervention-card .desc {
+  font-size: 13px;
+  color: #DDD;
+  line-height: 1.55;
+}
+
+/* ---------- HIDDEN ---------- */
+.hidden { display: none !important; }
+
+/* PDF rendering area, off-screen */
+#pdf-render {
+  position: absolute;
+  left: -10000px;
+  top: 0;
+  width: 800px;
+  background: white;
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <header class="header">
+    <div class="header-eyebrow">Version consultant · Diagnostic approfondi</div>
+    <h1 class="title-font">Transformation managériale</h1>
+    <p>Diagnostic complet, analyse par cercle, signaux faibles, plan d'action 90 jours.</p>
+    <div class="author">Outil d'intervention · <strong>Benjamin Chaminade</strong></div>
+  </header>
+
+  <!-- INTRO SCREEN -->
+  <section id="intro-screen">
+    <div class="intro-card">
+      <h2 class="title-font">Cadre de l'intervention</h2>
+      <p>Cet outil produit un diagnostic approfondi de la pratique managériale sur les <strong>6 cercles de la transformation</strong>. Il est conçu pour servir de support à une intervention de conseil, d'animation ou de formation.</p>
+      <p>Le rapport généré comprend :</p>
+      <ul style="margin-left: 24px; margin-bottom: 14px; line-height: 1.8;">
+        <li>Score global et score par cercle</li>
+        <li>Profil managérial typologique</li>
+        <li>Analyse détaillée de chaque cercle, signaux faibles à surveiller, leviers d'action</li>
+        <li>Listing des comportements non-acquis avec interprétation</li>
+        <li>Corrélations entre cercles (zones de risque combinées)</li>
+        <li>Plan d'action 90 jours avec priorités 1/2/3</li>
+        <li>Recommandations de formats d'intervention</li>
+      </ul>
+      <p>Le répondant doit cocher chaque affirmation correspondant à un comportement <strong>réellement effectif</strong>, pas à une intention. La fiabilité du diagnostic dépend entièrement de la sincérité de la réponse.</p>
+    </div>
+    <div class="nav" style="justify-content: flex-end;">
+      <button class="btn btn-primary" onclick="startDiagnostic()">Commencer le diagnostic →</button>
+    </div>
+  </section>
+
+  <!-- QUESTIONS SCREEN -->
+  <section id="questions-screen" class="hidden">
+    <div class="progress-bar" id="progress-bar"></div>
+    <div id="category-container"></div>
+    <div class="nav">
+      <button class="btn" id="prev-btn" onclick="prevCategory()">← Précédent</button>
+      <div class="score-indicator">
+        <strong id="current-score">0</strong> / 10
+      </div>
+      <button class="btn btn-primary" id="next-btn" onclick="nextCategory()">Suivant →</button>
+    </div>
+  </section>
+
+  <!-- RESULTS SCREEN -->
+  <section id="results-screen" class="results">
+    <div class="result-hero">
+      <div class="result-hero-eyebrow">Score global</div>
+      <div class="result-score-big" id="global-score">0<span>/60</span></div>
+      <div class="result-verdict title-font" id="verdict-title">—</div>
+      <p class="result-summary" id="verdict-summary">—</p>
+    </div>
+
+    <div class="results-grid">
+      <div class="radar-container">
+        <h3>Radar managérial</h3>
+        <canvas id="radar-chart" width="400" height="400"></canvas>
+      </div>
+      <div class="scores-container">
+        <h3>Scores par cercle</h3>
+        <div id="scores-list"></div>
+      </div>
+    </div>
+
+    <!-- Profil typologique -->
+    <div class="profile-card" id="profile-card">
+      <div class="eyebrow">Profil managérial dominant</div>
+      <h3 id="profile-name">—</h3>
+      <p id="profile-description">—</p>
+      <div class="profile-meta">
+        <div class="profile-meta-item">
+          <div class="label">Forces principales</div>
+          <div class="value" id="profile-forces">—</div>
+        </div>
+        <div class="profile-meta-item">
+          <div class="label">Angle de progression</div>
+          <div class="value" id="profile-angle">—</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Corrélations entre cercles -->
+    <div class="correlations-block">
+      <h3>Corrélations et zones de vigilance</h3>
+      <div class="subtitle">Combinaisons de scores qui révèlent des risques systémiques.</div>
+      <div id="correlations-list"></div>
+    </div>
+
+    <!-- Analyse détaillée par cercle -->
+    <div id="detailed-analysis-container"></div>
+
+    <!-- Plan d'action 90 jours -->
+    <div class="action-plan">
+      <h3>Plan d'action priorisé sur 90 jours</h3>
+      <div class="subtitle">Trois niveaux de priorité, dérivés des scores par cercle.</div>
+      <div id="action-plan-list"></div>
+    </div>
+
+    <!-- Formats d'intervention recommandés -->
+    <div class="intervention-block">
+      <h3 class="title-font">Formats d'intervention recommandés</h3>
+      <div class="subtitle">Suggestions de modalités de travail adaptées au niveau de transformation à conduire.</div>
+      <div class="intervention-grid" id="intervention-grid"></div>
+    </div>
+
+    <div class="cta-block">
+      <h3 class="title-font">Aller plus loin</h3>
+      <p>Ce diagnostic est conçu comme support d'intervention. Pour structurer une formation, un atelier ou un accompagnement sur mesure, ainsi que pour télécharger le rapport complet :</p>
+      <div class="cta-actions">
+        <a href="https://benjaminchaminade.com" target="_blank" class="btn-cta">Me contacter</a>
+        <button class="btn-cta btn-cta-outline" onclick="downloadPDF()">📄 Télécharger le rapport complet</button>
+      </div>
+    </div>
+
+    <div class="restart-link">
+      <a onclick="restart()">↻ Recommencer le diagnostic</a>
+    </div>
+  </section>
+
+</div>
+
+<div id="pdf-render"></div>
+
+<!-- Libraries -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<script>
+// ====================================================================
+// DATA: 6 catégories, 60 questions
+// ====================================================================
+const CATEGORIES = [
+  {
+    id: 'confiance',
+    number: 1,
+    name: 'Confiance et authenticité',
+    description: "La confiance est la valeur socle sur laquelle repose toute la transformation managériale. Elle est nourrie par l'empathie, la cohérence et la stabilité. Ce cercle vous demande de créer un environnement où chacun peut être lui-même, sans avoir à jouer un rôle.",
+    color: '#A3A2F4',
+    colorLight: '#E0DFFB',
+    questions: [
+      { label: 'Reliance', text: "Je suis perçu comme quelqu'un sur qui l'on peut compter et qui tient ses promesses dans le temps.", gap: "Le manager n'est pas perçu comme fiable dans la durée. Probable accumulation de promesses non tenues qui ont créé un scepticisme structurel." },
+      { label: 'Humilité managériale', text: "J'ai la capacité d'admettre lorsque je ne sais pas quelque chose et de demander conseil à mon équipe.", gap: "Le manager joue la posture de l'expert qui sait. L'équipe apprend à ne pas le contredire et à ne pas proposer ce qu'il pourrait prendre comme une critique." },
+      { label: 'Tenue des décisions', text: "Je tiens mes décisions dans la durée et je ne reviens pas dessus sous la pression du dernier qui a parlé.", gap: "Le manager arbitre par la dernière voix entendue. L'équipe apprend qu'il faut être le dernier dans son bureau pour obtenir gain de cause. Politisation latente." },
+      { label: 'Auto-exigence', text: "Je m'applique les mêmes standards et exigences que je demande à mes collaborateurs.", gap: "Asymétrie d'exigence perçue. Le manager demande sans appliquer. Source classique de cynisme silencieux dans les équipes." },
+      { label: 'Empathie', text: "Je cherche à comprendre les situations personnelles, à comprendre et prendre en compte les perspectives et les émotions de mes collaborateurs.", gap: "Le manager fonctionne en mode tâche, pas en mode personne. Les signaux faibles humains lui échappent jusqu'à devenir des crises." },
+      { label: 'Authenticité', text: "Mes actions et mes paroles sont en cohérence avec mes valeurs personnelles et celles de l'entreprise.", gap: "Décalage entre discours et actes. L'équipe le détecte avant le manager. Premier facteur d'érosion silencieuse de l'engagement." },
+      { label: 'Stabilité', text: "Mon management est constant et n'évolue pas en fonction de mes émotions ou d'événements extérieurs ne relevant pas du collaborateur ou de l'entreprise.", gap: "Le manager déverse ses humeurs sur l'équipe. Travailler avec lui devient un exercice de prédiction émotionnelle qui consomme une énergie mentale considérable." },
+      { label: 'Considération des autres', text: "Mes collaborateurs se sentent valorisés, écoutés et respectés dans leurs opinions et leurs contributions.", gap: "Reconnaissance déficiente. Les collaborateurs ont l'impression d'être interchangeables. Premier facteur de départ silencieux." },
+      { label: 'Justice et équité', text: "Les récompenses et les sanctions dans mon équipe sont justes, équitables et connues d'avance.", gap: "Sentiment d'arbitraire dans les décisions. Création de chouchous et de boucs émissaires, même involontairement. Toxicité progressive." },
+      { label: 'Sécurité du désaccord', text: "Mes collaborateurs me disent quand ils ne sont pas d'accord avec moi, y compris devant les autres, sans craindre de représailles directes ou indirectes.", gap: "Absence de sécurité psychologique. L'équipe acquiesce en réunion et critique en off. Décisions prises sans débat réel, qualité dégradée." }
+    ],
+    cercleInterpretation: {
+      excellence: "Le manager a établi un climat de confiance robuste. Risque principal : tenir ce niveau pour acquis et relâcher la vigilance sur les comportements qui le construisent au quotidien.",
+      solide: "Bonne base de confiance, mais il existe 1 ou 2 dimensions où le manager perd des points. C'est souvent là que les conflits émergent quand la pression monte.",
+      construction: "La confiance est partielle. L'équipe fonctionne mais il existe une réserve d'engagement non mobilisable parce qu'elle est protégée par le doute.",
+      fragile: "La confiance est insuffisante pour porter une transformation. Toute initiative ambitieuse va se heurter à de la résistance passive ou ouverte.",
+      reconstruire: "Climat de méfiance installé. La priorité absolue avant tout autre chantier : reconstruire la confiance, sans quoi rien d'autre n'est durable."
+    },
+    signauxFaibles: [
+      "Les collaborateurs disent oui en réunion et font autrement ensuite",
+      "Les arrêts maladie courts se multiplient sans raison médicale claire",
+      "Les conversations cessent quand le manager arrive dans une pièce",
+      "Les bonnes nouvelles remontent rapidement, les mauvaises avec délai",
+      "Les nouveaux arrivants se conforment vite aux codes de prudence existants"
+    ],
+    leviers: [
+      "Pratiquer le feedback descendant ET ascendant en réunion individuelle",
+      "Verbaliser ses propres erreurs en réunion d'équipe",
+      "Tenir un journal des promesses faites et de leur réalisation",
+      "Demander explicitement les désaccords ('Qui voit les choses autrement ?')",
+      "Établir des rituels stables (1-1 hebdo non déplaçables)"
+    ]
+  },
+  {
+    id: 'plaisir',
+    number: 2,
+    name: 'Plaisir et bien-être',
+    description: "Le bien-être au travail est multidimensionnel et englobe les conditions de travail, le plaisir associé à l'emploi, la culture d'entraide et le droit à l'erreur. Avec ce cercle, un collaborateur qui se sent bien au travail est plus susceptible d'être engagé et volontaire.",
+    color: '#5353BC',
+    colorLight: '#DDDDF1',
+    questions: [
+      { label: 'Orientation des valeurs', text: "Je place le bien-être de mes collaborateurs au même niveau, voire au-dessus, des objectifs de performance et des attentes des clients.", gap: "Logique de performance pure. Les collaborateurs sont vus comme des ressources, pas comme des personnes. Risque burn-out et turnover." },
+      { label: 'Plaisir au travail', text: "Mes collaborateurs me disent spontanément qu'ils prennent du plaisir à venir travailler, et pas seulement les jours où tout va bien.", gap: "Climat probablement neutre à dégradé. Le travail est subi plutôt que choisi. Engagement transactionnel uniquement." },
+      { label: 'Promotion de la convivialité', text: "Je contribue activement à créer un environnement de travail convivial et encourageant les relations positives entre les collègues.", gap: "Le manager délègue la convivialité à ses collaborateurs ou à l'entreprise. Sa propre énergie sociale n'est pas investie dans le climat d'équipe." },
+      { label: 'Énergie partagée', text: "Quand un collaborateur traverse une période difficile, l'équipe le ressent et ajuste son fonctionnement, sans que j'aie à intervenir.", gap: "Tissu humain faible. Les collaborateurs ne sont pas réellement reliés entre eux. L'entraide est conditionnelle ou absente." },
+      { label: 'Personnalisation des conditions', text: "Mes collaborateurs peuvent ajuster leurs horaires, leur lieu de travail ou leur charge selon leurs contraintes personnelles, sans avoir à se justifier en permanence.", gap: "Politique de flexibilité formelle mais culture du soupçon. Chaque demande devient un dossier à défendre. Coût mental élevé pour le collaborateur." },
+      { label: 'Équilibre vie privée/professionnelle', text: "Je soutiens un équilibre sain entre la vie professionnelle et la vie privée dans mon équipe.", gap: "Les collaborateurs débordent sur leur vie personnelle. Risque accru de fatigue chronique et de désengagement progressif." },
+      { label: 'Récupération', text: "Mes collaborateurs prennent leurs congés en entier, ne consultent pas leurs mails le soir et reviennent vraiment reposés, parce que je l'encourage activement et que je le fais moi-même.", gap: "Culture de l'hyperdisponibilité, souvent installée par l'exemplarité inversée du manager qui répond aux mails à 22h. Régénération impossible." },
+      { label: 'Célébration et réflexion', text: "Nous célébrons nos réussites et prenons le temps de réfléchir ensemble à nos échecs.", gap: "Course en avant permanente. Ni les succès ni les échecs ne sont métabolisés. L'équipe accumule sans capitaliser." },
+      { label: 'Droit à la mauvaise journée', text: "Dans mon équipe, on peut arriver un matin en disant \"je ne suis pas en forme aujourd'hui\" sans que ça pénalise la personne ou lui vaille des remarques.", gap: "Culture de la performance constante. Les collaborateurs jouent la comédie de la forme. Coût émotionnel élevé, faux signal envoyé sur la santé réelle de l'équipe." },
+      { label: 'Entraide', text: "Dans mon équipe, nous nous soutenons mutuellement, tant dans les difficultés professionnelles que personnelles.", gap: "Logique de silos ou de compétition interne. Chacun pour soi. Aucune réserve collective de soutien en cas de coup dur." }
+    ],
+    cercleInterpretation: {
+      excellence: "Climat de bien-être fortement installé. Vigilance : la qualité du climat ne tient souvent qu'à 2 ou 3 personnes clés. Si elles partent, tout peut s'effondrer.",
+      solide: "Bon niveau global mais quelques angles morts qui peuvent gripper. Identifier ces points avant qu'ils ne deviennent des facteurs de turnover.",
+      construction: "Climat correct sans plus. L'équipe tient grâce à l'engagement personnel, pas grâce à un environnement régénérant. Réserve d'énergie limitée.",
+      fragile: "Le bien-être est insuffisamment pris au sérieux. Probable accumulation silencieuse de fatigue et de désengagement. Risque RH à 6-12 mois.",
+      reconstruire: "Climat dégradé. Intervention RH probablement nécessaire en parallèle. Le management seul ne peut pas tout reconstruire."
+    },
+    signauxFaibles: [
+      "Augmentation des arrêts maladie courts répétés",
+      "Baisse de la participation aux moments informels (déjeuners, cafés)",
+      "Les collaborateurs prennent leurs RTT à la dernière minute",
+      "Les pauses se font seul plutôt qu'en groupe",
+      "Le mot 'fatigue' revient sans que personne ne s'en alarme"
+    ],
+    leviers: [
+      "Instaurer un rituel hebdomadaire de check-in émotionnel non-jugeant",
+      "Verbaliser explicitement le droit à la déconnexion (et le respecter soi-même)",
+      "Célébrer les petites victoires en plus des gros succès",
+      "Organiser une rétrospective trimestrielle dédiée au bien-être",
+      "Donner l'exemple sur les congés et le respect des horaires"
+    ]
+  },
+  {
+    id: 'responsabilisation',
+    number: 3,
+    name: 'Responsabilisation et engagement',
+    description: "L'engagement est stimulé par l'activation, la transparence, la réciprocité et l'équité. L'activation implique de faciliter le travail des collaborateurs plutôt que de leur mettre des obstacles. Avec ce cercle vous établissez les bases d'une culture de la co-responsabilité.",
+    color: '#F8412E',
+    colorLight: '#FDD9D4',
+    questions: [
+      { label: 'Activation managériale', text: "Je passe plus de temps à enlever les obstacles dans le travail de mon équipe qu'à leur en ajouter.", gap: "Le manager est lui-même un obstacle au travail de son équipe. Il génère plus de demandes qu'il n'en lève. Volume d'énergie collective gaspillé en navigation interne." },
+      { label: 'Feedback constructif', text: "Je fournis régulièrement un feedback honnête et constructif à mes collaborateurs pour les aider à améliorer leurs performances.", gap: "Pas de feedback structuré. Les collaborateurs ne savent pas où ils en sont. Découvrent leurs lacunes en entretien annuel ou pas du tout." },
+      { label: 'Développement des compétences', text: "Je propose des défis et des opportunités régulières qui contribuent au développement des compétences de mes collaborateurs.", gap: "Le manager garde son équipe stable parce qu'il en a besoin opérationnellement. Pas de progression visible pour les collaborateurs ambitieux. Départs des meilleurs." },
+      { label: 'Autonomie et moyens', text: "Je confie à chaque membre de l'équipe les moyens et responsabilités nécessaires pour atteindre leurs objectifs.", gap: "Délégation incomplète : on demande le résultat sans donner les moyens. Source classique de stress et de désengagement." },
+      { label: "Transparence de l'information", text: "Je partage de manière transparente avec mes collaborateurs les informations qui les concernent directement.", gap: "Rétention d'information, par habitude ou par stratégie. Les collaborateurs apprennent les nouvelles importantes par d'autres canaux. Confiance dégradée." },
+      { label: 'Favoriser la responsabilité', text: "J'encourage les collaborateurs à prendre la responsabilité de leur travail, de leur espace et de leur développement professionnel.", gap: "Logique de contrôle plutôt que de responsabilisation. Les collaborateurs attendent les instructions plutôt que de prendre des initiatives." },
+      { label: 'Gestion des erreurs', text: "Les erreurs sont traitées de manière constructive et comme des occasions d'apprentissage pour toute l'équipe.", gap: "Culture de la sanction ou du blâme implicite. Les erreurs sont cachées plutôt que partagées. Apprentissage collectif impossible." },
+      { label: 'Reddition de comptes', text: "Mes collaborateurs me rendent compte de leurs résultats sans que j'aie à le leur demander, et ils l'assument quand les résultats ne sont pas au rendez-vous.", gap: "Le manager doit aller chercher l'information. Charge mentale supplémentaire. Et les responsabilités se diluent quand les résultats ne sont pas là." },
+      { label: 'Clarté des règles du jeu', text: "Mes collaborateurs savent exactement ce qu'on attend d'eux, comment leur travail sera évalué et avec quelles conséquences.", gap: "Flou structurel sur les attentes. Les collaborateurs naviguent à vue, surinvestissent par sécurité ou décrochent par incompréhension." },
+      { label: 'Expression des préférences', text: "Dans mon équipe, chacun se sent libre d'exprimer ouvertement ce qu'il apprécie ou non dans son expérience de travail.", gap: "Le manager découvre les préférences réelles de ses collaborateurs au moment des départs (entretiens de sortie). Trop tard." }
+    ],
+    cercleInterpretation: {
+      excellence: "Forte culture de co-responsabilité. L'équipe fonctionne en autonomie. Vigilance : ne pas confondre autonomie et abandon, garder un suivi régulier.",
+      solide: "Bonne dynamique d'engagement avec quelques zones d'ambiguïté qui peuvent générer des conflits ponctuels. Resserrer les règles du jeu.",
+      construction: "Engagement partiel. Les collaborateurs font leur travail mais sans se sentir vraiment co-responsables des résultats globaux.",
+      fragile: "Logique de subordination plus que de co-responsabilité. Les collaborateurs exécutent. Aucune dynamique d'engagement collectif.",
+      reconstruire: "Le management est descendant et contrôlant. Toute transformation suppose de redéfinir le contrat managérial dès la base."
+    },
+    signauxFaibles: [
+      "Les collaborateurs attendent les instructions plutôt que de proposer",
+      "Les délais sont systématiquement renégociés à la baisse",
+      "Les engagements pris en réunion ne sont pas tenus",
+      "Les résultats sont expliqués par des facteurs externes",
+      "Les escalades remontent au manager pour des décisions mineures"
+    ],
+    leviers: [
+      "Co-construire les objectifs plutôt que de les imposer",
+      "Mettre en place une matrice RACI sur les principaux processus",
+      "Instaurer un rituel de retour d'expérience post-projet",
+      "Pratiquer la délégation par niveau d'autonomie (4 niveaux)",
+      "Tenir des entretiens d'expectations réciproques tous les 6 mois"
+    ]
+  },
+  {
+    id: 'collaboration',
+    number: 4,
+    name: 'Collaboration et cohésion',
+    description: "La collaboration repose sur le respect mutuel, la complémentarité des compétences et la mutualisation des idées. Avec ce cercle, vos collaborateurs sont valorisés et plus enclins à partager leurs idées.",
+    color: '#23A06A',
+    colorLight: '#C5E6D5',
+    questions: [
+      { label: 'Horizontalité des échanges', text: "Quand un désaccord apparaît entre deux collaborateurs, je les laisse le résoudre entre eux avant d'intervenir, plutôt que d'arbitrer immédiatement.", gap: "Le manager arbitre tout. L'équipe s'infantilise et perd ses muscles relationnels. Tous les conflits remontent." },
+      { label: 'Distinction des modes', text: "Selon les sujets, je sais demander à mon équipe de coopérer (chacun dans son rôle) ou de collaborer (tous ensemble sur la même tâche), et je l'explicite clairement.", gap: "Confusion permanente entre coopération et collaboration. Réunions inefficaces, frustrations sur les périmètres, double exécution sur certains sujets." },
+      { label: 'Autonomie des projets', text: "Mes collaborateurs ont le soutien pour initier et mener des projets collaboratifs que j'ai validés en prenant leurs responsabilités de façon individuelle ou collective.", gap: "Les projets transverses ne décollent pas sans le manager. Capacité d'initiative collective faible." },
+      { label: "Partage d'idées", text: "J'ai mis en place des moments réguliers dédiés au partage d'opinions, d'expériences et d'idées au sein de mon équipe.", gap: "Pas d'espace dédié à la mutualisation. Les bonnes idées de l'un ne profitent pas aux autres. Capital collectif sous-exploité." },
+      { label: 'Formation en intelligence collective', text: "J'ai reçu une formation spécifique sur les techniques d'intelligence collective pour améliorer la collaboration au sein de mon équipe.", gap: "Le manager improvise sur les méthodes collectives. Risque de réunions perçues comme inefficaces. Investissement formation à prévoir." },
+      { label: 'Valorisation des différences', text: "Nos différences (culturelles, compétences, appétences, etc.) sont connues, reconnues, respectées et valorisées dans mon équipe.", gap: "Logique d'uniformisation. Les profils atypiques ne s'épanouissent pas et finissent par partir. Perte de richesse collective." },
+      { label: 'Rencontres conviviales', text: "J'organise des occasions conviviales régulières pour que l'équipe puisse se rencontrer et échanger en dehors du contexte strictement professionnel.", gap: "Aucun temps informel structuré. Le tissu humain ne se développe que de manière aléatoire. Cohésion fragile." },
+      { label: 'Reconnaissance de la collaboration', text: "La collaboration est reconnue et récompensée dans mon équipe.", gap: "Seuls les résultats individuels sont valorisés. Logique de compétition interne. Les comportements coopératifs sont en pure perte pour celui qui les adopte." },
+      { label: 'Valeurs vécues', text: "Les valeurs de mon équipe ne sont pas seulement affichées : nous les évoquons explicitement quand nous prenons des décisions collectives.", gap: "Les valeurs sont des slogans muraux. Elles ne servent jamais d'arbitrage réel. Décrédibilisation du discours managérial." },
+      { label: 'Environnement propice à la collaboration', text: "Les espaces de travail de mon entreprise sont conçus pour faciliter et encourager la collaboration et l'interaction entre les membres de l'équipe.", gap: "Configuration spatiale qui isole. Les collaborateurs travaillent côte à côte sans interagir. Levier organisationnel à activer." }
+    ],
+    cercleInterpretation: {
+      excellence: "Équipe collaborative mature. Capable d'auto-organisation. Vigilance : maintenir la diversité de pensée pour éviter la pensée de groupe.",
+      solide: "Bonne cohésion mais quelques mécanismes manquants pour passer à la collaboration véritable. Souvent un sujet de méthode plus que d'intention.",
+      construction: "Coopération opérationnelle mais pas de collaboration profonde. Les talents collectifs ne s'expriment pas pleinement.",
+      fragile: "Logique de silos. Chacun fait son travail mais l'équipe n'existe pas comme entité productive collective.",
+      reconstruire: "Pas d'équipe au sens propre. Juste une juxtaposition de collaborateurs reliés par un manager. Travail de fondation à mener."
+    },
+    signauxFaibles: [
+      "Les collaborateurs ne savent pas dire ce sur quoi travaillent leurs collègues",
+      "Les réunions deviennent des tours de table sans débat",
+      "Les compétences mutualisables sont sous-utilisées",
+      "Les nouveaux arrivants sont intégrés sans rituel collectif",
+      "Les conflits internes durent et s'enkystent"
+    ],
+    leviers: [
+      "Mettre en place des binômes/trinômes croisés sur des sujets transverses",
+      "Instaurer des rétrospectives d'équipe régulières",
+      "Cartographier les compétences de l'équipe et les rendre visibles",
+      "Créer un rituel d'accueil structuré pour les nouveaux arrivants",
+      "Co-construire un mode opératoire d'équipe (working agreements)"
+    ]
+  },
+  {
+    id: 'curiosite',
+    number: 5,
+    name: 'Curiosité et agilité',
+    description: "La curiosité est le moteur de l'innovation. Elle implique une ouverture vers l'extérieur, une soif d'apprendre et une volonté de comprendre des situations complexes ou ambiguës. Ce cercle est à l'origine de l'innovation.",
+    color: '#F7CF0D',
+    colorLight: '#FDF1B5',
+    questions: [
+      { label: 'Facilitation de la curiosité', text: "Les valeurs de mon entreprise encouragent activement la curiosité et l'exploration de nouvelles connaissances.", gap: "Culture d'entreprise centrée sur l'exécution. La curiosité est tolérée mais pas encouragée. Effet plafond sur l'innovation." },
+      { label: "Soutien à l'exploration", text: "J'encourage mon équipe à suivre leurs idées personnelles et projets, assister à des conférences, rencontrer des experts, etc.", gap: "Le manager voit l'exploration comme une perte de temps productif. Effet de blocage sur la croissance professionnelle des plus engagés." },
+      { label: 'Liberté de projet', text: "Mes collaborateurs ont la liberté de choisir leurs projets et leur méthode de travail, favorisant ainsi l'innovation et la créativité.", gap: "Tout est prescrit. Aucune marge de choix sur le quoi ou le comment. Contexte démotivant pour les profils créatifs." },
+      { label: 'Anticipation du futur', text: "Notre entreprise dispose de services ou de démarches innovantes visant à anticiper et à se préparer pour l'avenir.", gap: "Logique court-termiste. L'entreprise réagit plutôt qu'elle n'anticipe. Vulnérabilité aux disruptions de marché." },
+      { label: 'Structure organisationnelle', text: "Notre équipe est suffisamment flexible et réactive pour encourager l'agilité.", gap: "Rigidité organisationnelle. Tout changement passe par des cycles de validation longs. Réactivité dégradée." },
+      { label: 'Nouvelles méthodes de travail', text: "Nous expérimentons régulièrement de nouvelles formes de travail pour rester agile et adaptatif.", gap: "L'équipe travaille comme il y a 5 ans. Les nouvelles méthodes (asynchrone, IA, collectif) ne sont pas explorées. Retard méthodologique." },
+      { label: 'Inconfort assumé', text: "Je me mets régulièrement dans des situations professionnelles inconfortables (présenter à un public exigeant, travailler avec des gens différents) pour progresser.", gap: "Le manager reste dans sa zone de confort. Son propre développement stagne. Mauvais modèle pour son équipe." },
+      { label: 'Veille active', text: "Je consacre régulièrement du temps à explorer ce qui se fait en dehors de mon secteur (autres industries, autres pays, autres disciplines) pour en rapporter des idées à mon équipe.", gap: "Pas d'apport d'idées venues de l'extérieur. L'équipe tourne en circuit fermé sur ses propres références. Risque de provincialisme." },
+      { label: 'Culture intrapreneuriale', text: "Notre entreprise encourage une culture d'entrepreneuriat ou d'intrapreneuriat, permettant aux employés de développer et de tester leurs propres idées.", gap: "Pas de canal pour les initiatives bottom-up. Les idées des collaborateurs meurent dans leur tête ou partent avec eux." },
+      { label: 'Apprentissages latéraux', text: "J'encourage activement mes collaborateurs à apprendre des choses qui n'ont pas de lien direct avec leur poste actuel, parce que je crois que c'est ce qui prépare l'avenir.", gap: "Logique de poste figé. Les collaborateurs ne se forment qu'en lien direct avec leur fiche de poste. Manque de transversalité et d'agilité future." }
+    ],
+    cercleInterpretation: {
+      excellence: "Culture d'apprentissage forte. L'équipe est en mouvement permanent. Vigilance : ne pas confondre activité d'exploration et déconcentration sur les fondamentaux.",
+      solide: "Bonne ouverture mais quelques verrous structurels (méthodes, temps, validation). Travailler les conditions de l'agilité.",
+      construction: "Curiosité limitée à quelques individus motivés. Pas de dynamique collective d'apprentissage.",
+      fragile: "Équipe en mode exécution. Aucune respiration de curiosité. Mécanique parfaite mais qui n'évoluera pas.",
+      reconstruire: "Culture du 'on a toujours fait comme ça'. Toute proposition d'évolution est perçue comme une menace. Travail culturel profond à mener."
+    },
+    signauxFaibles: [
+      "Personne ne propose jamais d'idée nouvelle en réunion",
+      "Les conférences et formations sont vues comme des distractions",
+      "L'équipe ignore ce qui se fait chez les concurrents",
+      "Les outils utilisés n'ont pas changé depuis plusieurs années",
+      "Les collaborateurs ne sont pas abonnés à des sources externes"
+    ],
+    leviers: [
+      "Instaurer un rituel de veille partagée (5 min en début de réunion)",
+      "Budget annuel d'exploration par collaborateur (livres, conférences, MOOCs)",
+      "Visites d'autres entreprises ou secteurs trimestrielles",
+      "Inviter régulièrement des intervenants externes",
+      "Créer une banque d'idées vivante et visible par tous"
+    ]
+  },
+  {
+    id: 'creativite',
+    number: 6,
+    name: 'Créativité et innovation',
+    description: "La créativité est la ligne d'arrivée de votre transformation managériale. Elle est alimentée par la curiosité et l'agilité et est essentielle pour générer des idées nouvelles et disruptives. Ce cercle est la fondation de votre capacité d'innovation en tant qu'entreprise.",
+    color: '#FF6A00',
+    colorLight: '#FFD7BB',
+    questions: [
+      { label: 'Valorisation de la créativité', text: "J'encourage et valorise activement la créativité de mon équipe.", gap: "Le manager valorise la conformité et l'exécution. Les profils créatifs apprennent à se conformer ou partent." },
+      { label: 'Formation en brainstorming', text: "J'ai reçu une formation sur les techniques de brainstorming et je suis capable de les mettre en œuvre efficacement.", gap: "Les sessions d'idéation tournent au bavardage non productif. Les bons brainstormings sont une compétence, pas une intuition." },
+      { label: "Collecte d'idées", text: "Je dispose d'un système structuré pour la collecte et l'évaluation des idées proposées par les collaborateurs.", gap: "Les idées émergent au hasard des conversations et se perdent. Aucune capitalisation. Frustration des contributeurs." },
+      { label: 'Reconnaissance des idées', text: "Je dispose d'un processus de récompense et de mise en œuvre des idées innovantes au sein de l'entreprise.", gap: "Les bonnes idées des collaborateurs ne sont ni reconnues ni implémentées. Boucle de découragement." },
+      { label: 'Temps protégé pour innover', text: "Une part du temps de travail de mon équipe est explicitement protégée et budgétée pour des projets exploratoires sans retour sur investissement immédiat.", gap: "Tout le temps disponible est consommé par l'opérationnel. L'innovation devient impossible structurellement." },
+      { label: 'Expérimentation des idées', text: "J'encourage et teste activement les idées les plus prometteuses de mes collaborateurs en les impliquant dans le processus d'expérimentation.", gap: "Les idées sont jugées sans test. Décision rationnelle a priori plutôt qu'expérimentation. Innovation tuée à la source." },
+      { label: 'Créativité managériale', text: "J'innove dans mes pratiques managériales pour inspirer et stimuler la créativité au sein de mon équipe.", gap: "Pratiques managériales reproduites à l'identique. Le manager attend de la créativité chez les autres sans en montrer lui-même. Incohérence." },
+      { label: 'Autonomie de décision', text: "Mon équipe peut proposer des alternatives à mes décisions ou des solutions aux défis qu'elle rencontre.", gap: "Décisions descendantes systématiques. L'équipe apprend à exécuter, pas à proposer. Capital cognitif gaspillé." },
+      { label: 'Perméabilité des idées', text: "Les meilleures idées innovantes mises en œuvre dans mon équipe ces derniers mois venaient de mes collaborateurs, pas de moi.", gap: "Le manager se positionne comme la source des idées. Effet d'éviction sur les contributions des autres. Tout repose sur lui." },
+      { label: 'Diversité des modes créatifs', text: "Je sais que mes collaborateurs ne sont pas créatifs de la même manière (certains en groupe, d'autres seuls, certains à l'écrit, d'autres en parlant) et j'organise les moments d'idéation en conséquence.", gap: "Format unique d'idéation (souvent : réunion en open space). Les créatifs introvertis ou écrits sont muets. Moitié de l'équipe inexploitée." }
+    ],
+    cercleInterpretation: {
+      excellence: "Capacité d'innovation collective installée. Vigilance : protéger le temps et les conditions matérielles de la créativité face à la pression opérationnelle.",
+      solide: "Innovation possible mais conditionnée à l'énergie de quelques individus. Industrialiser les pratiques pour ne plus dépendre du leadership.",
+      construction: "Quelques étincelles créatives sans dispositif pour les transformer en innovations réelles. Travailler la chaîne idée → expérimentation → mise en œuvre.",
+      fragile: "Équipe non créative au sens fonctionnel du terme. Les idées meurent en arrivant ou ne sont jamais formulées.",
+      reconstruire: "Culture exécutive pure. La créativité est perçue comme une perte de temps. Avant de travailler la créativité elle-même, restaurer la curiosité (cercle 5)."
+    },
+    signauxFaibles: [
+      "Les réunions de brainstorming aboutissent toujours aux mêmes conclusions",
+      "Les nouvelles initiatives viennent toujours de la même personne",
+      "Les idées proposées sont enterrées par des arguments d'impossibilité",
+      "Aucun projet expérimental n'a abouti depuis plus d'un an",
+      "Les collaborateurs créatifs s'expriment mieux en dehors du travail"
+    ],
+    leviers: [
+      "Mettre en place un dispositif d'idéation structuré (boîte à idées numérique avec workflow)",
+      "Allouer 10 % du temps à des projets exploratoires (modèle Google)",
+      "Tester systématiquement avant de juger (logique du prototype rapide)",
+      "Diversifier les formats d'idéation (asynchrone, écrit, individuel, collectif)",
+      "Reconnaître publiquement les contributeurs d'idées implémentées"
+    ]
+  }
+];
+
+// ====================================================================
+// PROFIL MANAGÉRIAL : 6 typologies basées sur les 2 cercles dominants
+// ====================================================================
+const PROFILS = {
+  'confiance+plaisir': {
+    nom: "Le bâtisseur de climat",
+    description: "Vous êtes fort sur les dimensions humaines fondamentales. Votre équipe se sent bien et vous fait confiance. Risque : confondre bien-être et performance, ou ne pas oser pousser l'équipe vers l'inconfort productif.",
+    forces: "Climat psychologique sain, faible turnover, confiance descendante et ascendante.",
+    angle: "Renforcer la dimension d'exigence et d'innovation. Le confort peut s'installer."
+  },
+  'confiance+responsabilisation': {
+    nom: "Le contractant",
+    description: "Vous combinez fiabilité personnelle et clarté des engagements. L'équipe sait à quoi s'en tenir. Risque : sécurité contractuelle au détriment de la chaleur relationnelle ou de l'audace créative.",
+    forces: "Engagement clair, responsabilités assumées, faible ambiguïté managériale.",
+    angle: "Travailler la convivialité et l'innovation. Le contrat est solide, manque la dimension émotionnelle et exploratoire."
+  },
+  'plaisir+collaboration': {
+    nom: "L'animateur de tribu",
+    description: "Votre équipe fonctionne comme une tribu soudée. Forte cohésion humaine. Risque : effet bulle, manque d'exigence sur les résultats, difficulté à intégrer des profils différents.",
+    forces: "Tissu humain dense, entraide, climat agréable.",
+    angle: "Renforcer la rigueur de gestion et la diversité. Le bien-être ne suffit pas à produire."
+  },
+  'responsabilisation+collaboration': {
+    nom: "L'orchestrateur",
+    description: "Vous avez construit une équipe responsable et collaborative. Profil souvent rencontré dans les équipes mâtures qui livrent. Risque : routine de la performance, plafond d'innovation.",
+    forces: "Équipe autonome, livrable, capable d'auto-organisation.",
+    angle: "Travailler la curiosité et la créativité. Le moteur tourne bien mais ne se renouvelle pas."
+  },
+  'curiosite+creativite': {
+    nom: "L'éclaireur",
+    description: "Vous tirez votre équipe vers l'innovation et l'apprentissage. Profil souvent rencontré dans les structures jeunes ou innovantes. Risque : fondations relationnelles fragiles, équipe brillante mais épuisée.",
+    forces: "Capacité d'innovation, curiosité collective, agilité.",
+    angle: "Consolider la confiance et le bien-être. L'innovation ne tient pas sur des bases fragiles."
+  },
+  'confiance+curiosite': {
+    nom: "Le passeur",
+    description: "Vous êtes une figure de référence rassurante et inspirante. Vos collaborateurs grandissent avec vous. Risque : centralisation de l'énergie sur votre personne, équipe qui ne sait pas fonctionner sans vous.",
+    forces: "Vous êtes un modèle. L'équipe progresse au contact.",
+    angle: "Travailler la collaboration et la responsabilisation pour faire émerger une dynamique collective autonome."
+  },
+  'default': {
+    nom: "Profil en construction",
+    description: "Votre profil ne présente pas de dominante claire. Cela peut signifier soit une pratique encore en formation sur tous les cercles, soit une approche équilibrée mais peu différenciée.",
+    forces: "Pas de point faible critique mais pas non plus de point d'appui clair.",
+    angle: "Identifier 1 ou 2 cercles à investir prioritairement pour structurer une identité managériale plus marquée."
+  }
+};
+
+// ====================================================================
+// PLAN D'ACTION : recommandations selon le score par cercle
+// ====================================================================
+const ACTIONS_PAR_CERCLE = {
+  confiance: [
+    "Tenir un journal des engagements pris et de leur réalisation, partagé avec l'équipe en fin de mois",
+    "Instaurer un rituel mensuel de feedback ascendant (l'équipe vous évalue)",
+    "Verbaliser une erreur ou une incertitude par mois en réunion d'équipe"
+  ],
+  plaisir: [
+    "Mettre en place un check-in émotionnel hebdomadaire en début de réunion d'équipe",
+    "Définir et afficher des règles de déconnexion (mails après 19h, weekends, congés)",
+    "Organiser une rétrospective bien-être trimestrielle"
+  ],
+  responsabilisation: [
+    "Co-construire les objectifs trimestriels avec chaque collaborateur",
+    "Mettre en place une matrice RACI sur les 3 processus principaux",
+    "Pratiquer la délégation par niveau d'autonomie (du niveau 1 'je décide' au niveau 4 'tu décides et m'informes')"
+  ],
+  collaboration: [
+    "Instaurer un working agreement (mode opératoire d'équipe) co-construit",
+    "Mettre en place des binômes ou trinômes croisés sur des sujets transverses",
+    "Cartographier les compétences de l'équipe et les rendre visibles à tous"
+  ],
+  curiosite: [
+    "Allouer un budget annuel d'exploration par collaborateur (formations, conférences, MOOCs)",
+    "Instaurer un rituel de veille partagée (5 min en début de réunion hebdo)",
+    "Organiser des visites d'autres entreprises ou secteurs"
+  ],
+  creativite: [
+    "Mettre en place un dispositif d'idéation structuré avec workflow de validation",
+    "Allouer 10 % du temps à des projets exploratoires sans ROI immédiat",
+    "Diversifier les formats d'idéation (asynchrone, écrit, individuel, collectif)"
+  ]
+};
+
+// ====================================================================
+// FORMATS D'INTERVENTION recommandés selon le score global
+// ====================================================================
+const FORMATS_INTERVENTION = {
+  haut: [
+    { format: "Co-développement", duration: "Cycle de 6 mois", desc: "Format pair-à-pair pour transmettre les bonnes pratiques et résoudre des problématiques managériales partagées." },
+    { format: "Mentorat inversé", duration: "Programme annuel", desc: "Croiser des managers expérimentés avec de jeunes collaborateurs pour challenger leurs propres pratiques." },
+    { format: "Atelier 'Les angles morts'", duration: "1 jour", desc: "Travail spécifique sur les 1 ou 2 cercles en retrait pour passer du solide à l'excellence." }
+  ],
+  moyen: [
+    { format: "Parcours de formation", duration: "5 jours sur 6 mois", desc: "Programme structuré sur les 6 cercles avec exercices d'application en intersession." },
+    { format: "Coaching individuel", duration: "8 séances sur 4 mois", desc: "Travail ciblé sur les cercles fragiles avec accompagnement personnalisé." },
+    { format: "Atelier 'Diagnostic équipe'", duration: "2 jours", desc: "Faire passer le diagnostic à toute l'équipe et travailler les écarts entre la perception du manager et celle de l'équipe." }
+  ],
+  bas: [
+    { format: "Formation initiale", duration: "8 jours sur 6 mois", desc: "Parcours fondamental sur les 6 cercles avec coaching de transfert pour ancrer les nouvelles pratiques." },
+    { format: "Accompagnement managérial", duration: "Cycle de 12 mois", desc: "Coaching individuel intensif et terrain sur les fondamentaux de la posture managériale." },
+    { format: "Conférence + atelier", duration: "1 jour pour démarrer", desc: "Sensibilisation aux 6 cercles avant de structurer un parcours plus long." }
+  ]
+};
+
+// ====================================================================
+// STATE
+// ====================================================================
+let currentCategoryIndex = 0;
+let answers = {}; // { 'confiance-0': true, ... }
+
+// ====================================================================
+// INIT
+// ====================================================================
+function startDiagnostic() {
+  document.getElementById('intro-screen').classList.add('hidden');
+  document.getElementById('questions-screen').classList.remove('hidden');
+  renderProgress();
+  renderCategory();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderProgress() {
+  const bar = document.getElementById('progress-bar');
+  bar.innerHTML = '';
+  CATEGORIES.forEach((cat, i) => {
+    const step = document.createElement('div');
+    step.className = 'progress-step';
+    if (i < currentCategoryIndex) {
+      step.classList.add('completed');
+      step.style.background = cat.color;
+    } else if (i === currentCategoryIndex) {
+      step.classList.add('active');
+      step.style.background = cat.color;
+    } else {
+      step.classList.add('upcoming');
+      step.style.background = cat.color;
+    }
+    bar.appendChild(step);
+  });
+}
+
+function renderCategory() {
+  const cat = CATEGORIES[currentCategoryIndex];
+  const container = document.getElementById('category-container');
+  container.style.setProperty('--accent', cat.color);
+
+  let html = `
+    <div class="category-card" style="border-top: 4px solid ${cat.color};">
+      <div class="category-header">
+        <span class="category-pill" style="background: ${cat.colorLight};">
+          <span class="category-number">${cat.number}</span>
+          <span>Cercle ${cat.number}</span>
+        </span>
+      </div>
+      <h2 class="category-title" style="color: ${cat.color};">${cat.name}</h2>
+      <p class="category-description">${cat.description}</p>
+      <div class="questions-list">
+  `;
+
+  cat.questions.forEach((q, i) => {
+    const key = `${cat.id}-${i}`;
+    const checked = answers[key] === true;
+    html += `
+      <label class="question ${checked ? 'checked' : ''}" data-key="${key}" style="--accent: ${cat.color};">
+        <input type="checkbox" ${checked ? 'checked' : ''} data-key="${key}" style="accent-color: ${cat.color};">
+        <div class="question-content">
+          <div class="question-label">${q.label}</div>
+          <div class="question-text">${q.text}</div>
+        </div>
+      </label>
+    `;
+  });
+
+  html += `</div></div>`;
+  container.innerHTML = html;
+
+  // Attach handlers
+  container.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+    cb.addEventListener('change', (e) => {
+      const key = e.target.dataset.key;
+      answers[key] = e.target.checked;
+      e.target.closest('.question').classList.toggle('checked', e.target.checked);
+      updateScoreIndicator();
+    });
+  });
+
+  updateScoreIndicator();
+  updateNavButtons();
+}
+
+function updateScoreIndicator() {
+  const cat = CATEGORIES[currentCategoryIndex];
+  let score = 0;
+  cat.questions.forEach((_, i) => {
+    if (answers[`${cat.id}-${i}`]) score++;
+  });
+  document.getElementById('current-score').textContent = score;
+}
+
+function updateNavButtons() {
+  document.getElementById('prev-btn').disabled = currentCategoryIndex === 0;
+  const nextBtn = document.getElementById('next-btn');
+  if (currentCategoryIndex === CATEGORIES.length - 1) {
+    nextBtn.textContent = 'Voir mon diagnostic →';
+  } else {
+    nextBtn.textContent = 'Suivant →';
+  }
+}
+
+function prevCategory() {
+  if (currentCategoryIndex > 0) {
+    currentCategoryIndex--;
+    renderProgress();
+    renderCategory();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+function nextCategory() {
+  if (currentCategoryIndex < CATEGORIES.length - 1) {
+    currentCategoryIndex++;
+    renderProgress();
+    renderCategory();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } else {
+    showResults();
+  }
+}
+
+// ====================================================================
+// RESULTS
+// ====================================================================
+function computeScores() {
+  const scores = {};
+  let total = 0;
+  CATEGORIES.forEach(cat => {
+    let s = 0;
+    cat.questions.forEach((_, i) => {
+      if (answers[`${cat.id}-${i}`]) s++;
+    });
+    scores[cat.id] = s;
+    total += s;
+  });
+  return { scores, total };
+}
+
+function getCategoryDiagnostic(score) {
+  if (score >= 9) return { level: 'Excellence', text: "Vous maîtrisez ce cercle. Attention à ne pas le tenir pour acquis : c'est souvent là que les régressions s'installent silencieusement." };
+  if (score >= 7) return { level: 'Solide', text: "Bon niveau de pratique, mais il reste des angles morts. Identifier les 1 à 3 questions non cochées vous donne un plan d'action immédiat." };
+  if (score >= 5) return { level: 'En construction', text: "Pratique partielle. Vous êtes à un point de bascule : c'est là qu'un travail ciblé peut faire la plus grande différence." };
+  if (score >= 3) return { level: 'Fragile', text: "Ce cercle est insuffisamment investi. Sans correction, il devient un point de friction structurel pour votre équipe." };
+  return { level: 'À reconstruire', text: "Ce cercle nécessite une remise à plat complète. C'est probablement la priorité à traiter avant les autres." };
+}
+
+function getGlobalDiagnostic(total) {
+  if (total >= 50) return {
+    title: "Management éclairé",
+    summary: "Votre pratique managériale est avancée et cohérente sur la plupart des cercles. La question n'est plus de progresser, mais de transmettre et de protéger ce niveau d'exigence dans la durée."
+  };
+  if (total >= 38) return {
+    title: "Management en transformation",
+    summary: "Vous avez intégré une part significative des pratiques d'un management adapté aux transformations en cours, mais certains cercles restent en retrait. Votre marge de progression est claire et actionnable."
+  };
+  if (total >= 25) return {
+    title: "Management conventionnel",
+    summary: "Votre management repose sur des fondamentaux solides mais reste largement structuré par les codes traditionnels. La transition vers un management en phase avec les transformations sociétales et culturelles est à initier."
+  };
+  return {
+    title: "Point de départ",
+    summary: "Le diagnostic révèle des chantiers importants sur plusieurs cercles. Bonne nouvelle : vous savez maintenant où concentrer vos efforts pour transformer votre pratique en profondeur."
+  };
+}
+
+function showResults() {
+  document.getElementById('questions-screen').classList.add('hidden');
+  document.getElementById('results-screen').classList.add('active');
+
+  const { scores, total } = computeScores();
+
+  // Hero
+  document.getElementById('global-score').innerHTML = `${total}<span>/60</span>`;
+  const verdict = getGlobalDiagnostic(total);
+  document.getElementById('verdict-title').textContent = verdict.title;
+  document.getElementById('verdict-summary').textContent = verdict.summary;
+
+  // Scores list
+  const list = document.getElementById('scores-list');
+  list.innerHTML = '';
+  CATEGORIES.forEach(cat => {
+    const row = document.createElement('div');
+    row.className = 'score-row';
+    row.innerHTML = `
+      <div class="score-dot" style="background: ${cat.color};"></div>
+      <div class="score-name">${cat.name}</div>
+      <div class="score-value" style="color: ${cat.color};">${scores[cat.id]}<span style="opacity: 0.4; font-size: 14px;">/10</span></div>
+    `;
+    list.appendChild(row);
+  });
+
+  // Profil typologique
+  renderProfile(scores);
+
+  // Corrélations
+  renderCorrelations(scores);
+
+  // Analyse détaillée par cercle
+  renderDetailedAnalysis(scores);
+
+  // Plan d'action 90 jours
+  renderActionPlan(scores);
+
+  // Formats d'intervention
+  renderInterventions(total);
+
+  // Radar
+  drawRadar(scores);
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ====================================================================
+// PROFIL TYPOLOGIQUE
+// ====================================================================
+function getProfileKey(scores) {
+  // Trier les cercles par score décroissant
+  const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+  const top1 = sorted[0][0];
+  const top2 = sorted[1][0];
+
+  // Vérifier que le top1 a un score significatif et un écart
+  if (sorted[0][1] < 5) return 'default';
+  if (sorted[0][1] - sorted[5][1] < 2) return 'default';
+
+  // Tester les combinaisons connues (les deux ordres)
+  const combos = [`${top1}+${top2}`, `${top2}+${top1}`];
+  for (const c of combos) {
+    if (PROFILS[c]) return c;
+  }
+
+  return 'default';
+}
+
+function renderProfile(scores) {
+  const key = getProfileKey(scores);
+  const profile = PROFILS[key];
+  document.getElementById('profile-name').textContent = profile.nom;
+  document.getElementById('profile-description').textContent = profile.description;
+  document.getElementById('profile-forces').textContent = profile.forces;
+  document.getElementById('profile-angle').textContent = profile.angle;
+}
+
+// ====================================================================
+// CORRÉLATIONS ENTRE CERCLES
+// ====================================================================
+function renderCorrelations(scores) {
+  const container = document.getElementById('correlations-list');
+  container.innerHTML = '';
+
+  const correlations = [];
+
+  // Confiance + Plaisir bas = burn-out latent
+  if (scores.confiance <= 5 && scores.plaisir <= 5) {
+    correlations.push({
+      type: 'alert',
+      icon: '!',
+      iconColor: '#F8412E',
+      title: "Risque de burn-out latent",
+      text: "La combinaison d'une confiance fragile et d'un climat dégradé crée les conditions silencieuses du burn-out. L'équipe ne se plaint pas, elle s'érode. Vigilance prioritaire."
+    });
+  }
+
+  // Responsabilisation haut + Plaisir bas = sur-pression
+  if (scores.responsabilisation >= 7 && scores.plaisir <= 4) {
+    correlations.push({
+      type: 'alert',
+      icon: '!',
+      iconColor: '#F8412E',
+      title: "Sur-engagement à haut coût humain",
+      text: "L'équipe est responsabilisée et engagée mais le climat ne suit pas. Configuration à risque : elle livre aujourd'hui, mais l'attrition arrive dans 6 à 12 mois."
+    });
+  }
+
+  // Curiosité haut + Confiance bas = innovation sans base
+  if (scores.curiosite >= 7 && scores.confiance <= 4) {
+    correlations.push({
+      type: 'warning',
+      icon: '~',
+      iconColor: '#F7CF0D',
+      title: "Innovation sur fondations fragiles",
+      text: "Forte curiosité mais confiance déficiente. Les initiatives partent dans tous les sens sans cap commun. L'innovation produite n'est pas appropriée par l'équipe."
+    });
+  }
+
+  // Collaboration haut + Responsabilisation bas = bisounours
+  if (scores.collaboration >= 7 && scores.responsabilisation <= 4) {
+    correlations.push({
+      type: 'warning',
+      icon: '~',
+      iconColor: '#F7CF0D',
+      title: "Cohésion sans exigence",
+      text: "Forte collaboration mais peu de responsabilisation individuelle. Risque d'équipe sympathique mais peu performante. Travailler la clarté des engagements."
+    });
+  }
+
+  // Créativité haut + Curiosité bas = créativité en circuit fermé
+  if (scores.creativite >= 7 && scores.curiosite <= 4) {
+    correlations.push({
+      type: 'warning',
+      icon: '~',
+      iconColor: '#F7CF0D',
+      title: "Créativité endogène",
+      text: "L'équipe est créative mais ne se nourrit pas de l'extérieur. Les idées tournent en circuit fermé. Risque d'épuisement créatif et de réinvention permanente de la roue."
+    });
+  }
+
+  // Confiance haut + Responsabilisation haut + Plaisir haut = base solide
+  if (scores.confiance >= 7 && scores.responsabilisation >= 7 && scores.plaisir >= 7) {
+    correlations.push({
+      type: 'info',
+      icon: '+',
+      iconColor: '#23A06A',
+      title: "Fondations managériales solides",
+      text: "Le triptyque confiance-engagement-bien-être est en place. Vous disposez d'une base saine sur laquelle construire les dimensions plus exigeantes (curiosité, créativité)."
+    });
+  }
+
+  // Tous les cercles dans le rouge
+  const allLow = Object.values(scores).every(s => s <= 4);
+  if (allLow) {
+    correlations.push({
+      type: 'alert',
+      icon: '!',
+      iconColor: '#F8412E',
+      title: "Reconfiguration managériale nécessaire",
+      text: "Tous les cercles sont en retrait. La situation appelle une reconfiguration profonde plutôt que des ajustements ponctuels. Commencer impérativement par la confiance avant tout autre chantier."
+    });
+  }
+
+  // Score équilibré mais moyen partout
+  const allMid = Object.values(scores).every(s => s >= 4 && s <= 7);
+  const variance = computeVariance(Object.values(scores));
+  if (allMid && variance < 1.5) {
+    correlations.push({
+      type: 'info',
+      icon: '=',
+      iconColor: '#5353BC',
+      title: "Profil équilibré sans dominante",
+      text: "Aucun cercle n'est dramatiquement faible mais aucun n'est non plus pleinement maîtrisé. Identifier 1 ou 2 cercles à investir prioritairement plutôt que de tout faire avancer en parallèle."
+    });
+  }
+
+  if (correlations.length === 0) {
+    container.innerHTML = '<p style="color: var(--c-text-muted); font-style: italic; padding: 12px;">Aucune corrélation critique détectée. Les scores ne révèlent pas de zone de risque combiné.</p>';
+    return;
+  }
+
+  correlations.forEach(c => {
+    const card = document.createElement('div');
+    card.className = `correlation-card ${c.type}`;
+    card.innerHTML = `
+      <div class="correlation-icon" style="background: ${c.iconColor};">${c.icon}</div>
+      <div class="correlation-content">
+        <div class="correlation-title">${c.title}</div>
+        <div class="correlation-text">${c.text}</div>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function computeVariance(arr) {
+  const mean = arr.reduce((a, b) => a + b, 0) / arr.length;
+  return arr.reduce((sum, val) => sum + Math.pow(val - mean, 2), 0) / arr.length;
+}
+
+// ====================================================================
+// ANALYSE DÉTAILLÉE PAR CERCLE
+// ====================================================================
+function getCercleLevel(score) {
+  if (score >= 9) return { key: 'excellence', label: 'Excellence', color: '#23A06A' };
+  if (score >= 7) return { key: 'solide', label: 'Solide', color: '#5353BC' };
+  if (score >= 5) return { key: 'construction', label: 'En construction', color: '#F7CF0D' };
+  if (score >= 3) return { key: 'fragile', label: 'Fragile', color: '#FF6A00' };
+  return { key: 'reconstruire', label: 'À reconstruire', color: '#F8412E' };
+}
+
+function renderDetailedAnalysis(scores) {
+  const container = document.getElementById('detailed-analysis-container');
+  container.innerHTML = '';
+
+  CATEGORIES.forEach(cat => {
+    const score = scores[cat.id];
+    const level = getCercleLevel(score);
+    const interpretation = cat.cercleInterpretation[level.key];
+
+    // Questions non cochées (gaps)
+    const gaps = cat.questions
+      .map((q, i) => ({ q, checked: answers[`${cat.id}-${i}`] === true }))
+      .filter(item => !item.checked);
+
+    const block = document.createElement('div');
+    block.className = 'detail-cercle';
+    block.style.setProperty('--accent', cat.color);
+
+    let html = `
+      <div class="detail-cercle-header">
+        <div class="detail-cercle-num" style="background: ${cat.color};">${cat.number}</div>
+        <div class="detail-cercle-title-block">
+          <div class="detail-cercle-title">${cat.name}</div>
+          <div class="detail-cercle-score-line">
+            <span class="detail-cercle-score" style="color: ${cat.color};">${score}<span style="font-size: 16px; opacity: 0.5;">/10</span></span>
+            <span class="detail-cercle-level" style="background: ${cat.color};">${level.label}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-section">
+        <h4>Lecture du score</h4>
+        <p>${interpretation}</p>
+      </div>
+
+      <div class="detail-section">
+        <h4>Signaux faibles à surveiller</h4>
+        <ul>
+          ${cat.signauxFaibles.map(s => `<li>${s}</li>`).join('')}
+        </ul>
+      </div>
+
+      <div class="detail-section">
+        <h4>Leviers d'action</h4>
+        <ul>
+          ${cat.leviers.map(l => `<li>${l}</li>`).join('')}
+        </ul>
+      </div>
+    `;
+
+    if (gaps.length > 0) {
+      html += `
+        <div class="detail-section">
+          <h4>Comportements non acquis (${gaps.length}/10)</h4>
+          <div class="gap-list">
+            ${gaps.map(item => `
+              <div class="gap-item">
+                <strong>${item.q.label}</strong>
+                <div class="interp">${item.q.gap}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    } else {
+      html += `
+        <div class="detail-section">
+          <h4>Comportements non acquis</h4>
+          <p style="font-style: italic; color: var(--c-text-muted);">Aucun. Les 10 dimensions du cercle sont déclarées comme acquises. Vigilance : auto-évaluation à confronter au regard de l'équipe.</p>
+        </div>
+      `;
+    }
+
+    block.innerHTML = html;
+    container.appendChild(block);
+  });
+}
+
+// ====================================================================
+// PLAN D'ACTION 90 JOURS
+// ====================================================================
+function renderActionPlan(scores) {
+  const container = document.getElementById('action-plan-list');
+  container.innerHTML = '';
+
+  // Classer les cercles par score croissant pour identifier les priorités
+  const sorted = CATEGORIES.map(cat => ({
+    cat,
+    score: scores[cat.id]
+  })).sort((a, b) => a.score - b.score);
+
+  // P1 : les 2 cercles les plus faibles (urgents)
+  const p1 = sorted.slice(0, 2);
+  // P2 : les 2 cercles intermédiaires
+  const p2 = sorted.slice(2, 4);
+  // P3 : les 2 cercles les plus forts (consolidation)
+  const p3 = sorted.slice(4, 6);
+
+  const priorities = [
+    {
+      class: 'p1',
+      number: '1',
+      title: 'Urgence — 30 premiers jours',
+      timeframe: 'Priorité 1 · Mois 1',
+      cercles: p1,
+      intro: "Les cercles les plus en retrait. Sans action sur ces points, les autres chantiers ne tiendront pas."
+    },
+    {
+      class: 'p2',
+      number: '2',
+      title: 'Consolidation — 60 jours suivants',
+      timeframe: 'Priorité 2 · Mois 2-3',
+      cercles: p2,
+      intro: "Les cercles à renforcer une fois les bases stabilisées. Travail de structuration et d'industrialisation."
+    },
+    {
+      class: 'p3',
+      number: '3',
+      title: 'Optimisation — Au-delà',
+      timeframe: 'Priorité 3 · 90 jours et plus',
+      cercles: p3,
+      intro: "Les cercles déjà solides. Travailler à les pérenniser et à les transformer en leviers d'excellence."
+    }
+  ];
+
+  priorities.forEach(p => {
+    const block = document.createElement('div');
+    block.className = 'priority-block';
+
+    let html = `
+      <div class="priority-header">
+        <div class="priority-badge ${p.class}">${p.number}</div>
+        <div class="priority-title-block">
+          <div class="priority-title">${p.title}</div>
+          <div class="priority-timeframe">${p.timeframe}</div>
+        </div>
+      </div>
+      <p style="margin-left: 58px; color: var(--c-text-muted); font-size: 13px; margin-bottom: 16px; font-style: italic;">${p.intro}</p>
+      <div class="priority-actions">
+    `;
+
+    p.cercles.forEach(({ cat, score }) => {
+      const actions = ACTIONS_PAR_CERCLE[cat.id] || [];
+      // Pour P1 on prend les 3 actions, pour P2 les 2 premières, pour P3 1 action
+      const actionsToShow = p.class === 'p1' ? actions.slice(0, 3) : (p.class === 'p2' ? actions.slice(0, 2) : actions.slice(0, 1));
+
+      actionsToShow.forEach(a => {
+        html += `
+          <div class="action-item" style="--accent: ${cat.color};">
+            <strong>${cat.name} (${score}/10)</strong> — ${a}
+          </div>
+        `;
+      });
+    });
+
+    html += `</div>`;
+    block.innerHTML = html;
+    container.appendChild(block);
+  });
+}
+
+// ====================================================================
+// FORMATS D'INTERVENTION
+// ====================================================================
+function renderInterventions(total) {
+  const container = document.getElementById('intervention-grid');
+  container.innerHTML = '';
+
+  let formatKey;
+  if (total >= 38) formatKey = 'haut';
+  else if (total >= 25) formatKey = 'moyen';
+  else formatKey = 'bas';
+
+  const formats = FORMATS_INTERVENTION[formatKey];
+  formats.forEach(f => {
+    const card = document.createElement('div');
+    card.className = 'intervention-card';
+    card.innerHTML = `
+      <div class="format">${f.format}</div>
+      <div class="duration">${f.duration}</div>
+      <div class="desc">${f.desc}</div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function drawRadar(scores) {
+  const ctx = document.getElementById('radar-chart');
+  if (window.radarInstance) {
+    window.radarInstance.destroy();
+  }
+
+  const labels = CATEGORIES.map(c => c.name.split(' et ').map(w => w.charAt(0).toUpperCase() + w.slice(1)));
+  const data = CATEGORIES.map(c => scores[c.id]);
+  const colors = CATEGORIES.map(c => c.color);
+
+  window.radarInstance = new Chart(ctx, {
+    type: 'radar',
+    data: {
+      labels: labels,
+      datasets: [{
+        label: 'Votre score',
+        data: data,
+        backgroundColor: 'rgba(77, 91, 201, 0.15)',
+        borderColor: '#1A1A1A',
+        borderWidth: 2,
+        pointBackgroundColor: colors,
+        pointBorderColor: '#fff',
+        pointBorderWidth: 2,
+        pointRadius: 6,
+        pointHoverRadius: 8
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: true,
+      plugins: {
+        legend: { display: false }
+      },
+      scales: {
+        r: {
+          beginAtZero: true,
+          min: 0,
+          max: 10,
+          ticks: {
+            stepSize: 2,
+            font: { family: 'Mulish', size: 10 },
+            color: '#999',
+            backdropColor: 'transparent'
+          },
+          grid: { color: '#E8E5DC' },
+          angleLines: { color: '#E8E5DC' },
+          pointLabels: {
+            font: { family: 'Mulish', size: 11, weight: '700' },
+            color: '#1A1A1A'
+          }
+        }
+      }
+    }
+  });
+}
+
+function restart() {
+  if (!confirm('Voulez-vous vraiment recommencer le diagnostic ? Vos réponses seront effacées.')) return;
+  answers = {};
+  currentCategoryIndex = 0;
+  document.getElementById('results-screen').classList.remove('active');
+  document.getElementById('intro-screen').classList.remove('hidden');
+  document.getElementById('questions-screen').classList.add('hidden');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ====================================================================
+// PDF GENERATION
+// ====================================================================
+async function downloadPDF() {
+  const btn = event.target;
+  const originalText = btn.textContent;
+  btn.textContent = '⏳ Génération en cours...';
+  btn.disabled = true;
+
+  try {
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+
+    const { scores, total } = computeScores();
+    const verdict = getGlobalDiagnostic(total);
+    const profileKey = getProfileKey(scores);
+    const profile = PROFILS[profileKey];
+
+    const pageWidth = 210;
+    const pageHeight = 297;
+    const margin = 15;
+    const contentWidth = pageWidth - 2 * margin;
+    let y = margin;
+
+    // Helper : nouvelle page si y dépasse limite
+    function checkPageBreak(neededSpace) {
+      if (y + neededSpace > pageHeight - margin - 5) {
+        pdf.addPage();
+        y = margin + 5;
+        return true;
+      }
+      return false;
+    }
+
+    // Helper : titre de section
+    function sectionTitle(text, color) {
+      checkPageBreak(20);
+      const rgb = color ? hexToRgb(color) : { r: 26, g: 26, b: 26 };
+      pdf.setFillColor(rgb.r, rgb.g, rgb.b);
+      pdf.rect(margin, y, 4, 7, 'F');
+      pdf.setTextColor(rgb.r, rgb.g, rgb.b);
+      pdf.setFont('helvetica', 'bold');
+      pdf.setFontSize(13);
+      pdf.text(text.toUpperCase(), margin + 7, y + 5.5);
+      y += 11;
+    }
+
+    // ============================================================
+    // PAGE 1 : Couverture / Score global / Verdict / Radar
+    // ============================================================
+    pdf.setFillColor(26, 26, 26);
+    pdf.rect(0, 0, pageWidth, 55, 'F');
+
+    pdf.setTextColor(255, 255, 255);
+    pdf.setFont('helvetica', 'bold');
+    pdf.setFontSize(9);
+    pdf.text('VERSION CONSULTANT · DIAGNOSTIC APPROFONDI', margin, 18);
+
+    pdf.setFontSize(24);
+    pdf.text('Transformation managériale', margin, 33);
+
+    pdf.setFont('helvetica', 'normal');
+    pdf.setFontSize(9);
+    pdf.setTextColor(200, 200, 200);
+    pdf.text("D'après les travaux de Benjamin Chaminade", margin, 44);
+
+    pdf.setTextColor(150, 150, 150);
+    const dateStr = new Date().toLocaleDateString('fr-FR', { day: '2-digit', month: 'long', year: 'numeric' });
+    pdf.text(dateStr, pageWidth - margin, 44, { align: 'right' });
+
+    y = 70;
+
+    // Score global card
+    pdf.setFillColor(250, 250, 247);
+    pdf.roundedRect(margin, y, contentWidth, 60, 4, 4, 'F');
+    pdf.setDrawColor(232, 229, 220);
+    pdf.roundedRect(margin, y, contentWidth, 60, 4, 4, 'S');
+
+    pdf.setTextColor(102, 102, 102);
+    pdf.setFontSize(8);
+    pdf.setFont('helvetica', 'bold');
+    pdf.text('SCORE GLOBAL', pageWidth / 2, y + 10, { align: 'center' });
+
+    pdf.setTextColor(26, 26, 26);
+    pdf.setFontSize(40);
+    pdf.text(`${total}`, pageWidth / 2 - 12, y + 30, { align: 'center' });
+    pdf.setFontSize(18);
+    pdf.setTextColor(150, 150, 150);
+    pdf.text('/60', pageWidth / 2 + 14, y + 30, { align: 'center' });
+
+    pdf.setTextColor(26, 26, 26);
+    pdf.setFontSize(14);
+    pdf.setFont('helvetica', 'bold');
+    pdf.text(verdict.title.toUpperCase(), pageWidth / 2, y + 43, { align: 'center' });
+
+    pdf.setFont('helvetica', 'normal');
+    pdf.setFontSize(8.5);
+    pdf.setTextColor(80, 80, 80);
+    const summaryLines = pdf.splitTextToSize(verdict.summary, contentWidth - 20);
+    let sumY = y + 50;
+    summaryLines.slice(0, 2).forEach(line => {
+      pdf.text(line, pageWidth / 2, sumY, { align: 'center' });
+      sumY += 4;
+    });
+
+    y += 70;
+
+    // Radar
+    const radarCanvas = document.getElementById('radar-chart');
+    const radarImg = radarCanvas.toDataURL('image/png', 1.0);
+    const radarSize = 105;
+    pdf.addImage(radarImg, 'PNG', (pageWidth - radarSize) / 2, y, radarSize, radarSize);
+    y += radarSize + 6;
+    pdf.setTextColor(102, 102, 102);
+    pdf.setFontSize(8);
+    pdf.setFont('helvetica', 'italic');
+    pdf.text('Radar managérial sur les 6 cercles', pageWidth / 2, y, { align: 'center' });
+
+    // ============================================================
+    // PAGE 2 : Profil typologique + Scores détaillés
+    // ============================================================
+    pdf.addPage();
+    y = margin + 5;
+
+    sectionTitle('Profil managérial');
+
+    // Card profil
+    pdf.setFillColor(250, 250, 247);
+    pdf.roundedRect(margin, y, contentWidth, 55, 3, 3, 'F');
+    pdf.setDrawColor(26, 26, 26);
+    pdf.setLineWidth(1.5);
+    pdf.line(margin, y, margin, y + 55);
+    pdf.setLineWidth(0.5);
+
+    pdf.setTextColor(120, 120, 120);
+    pdf.setFontSize(7.5);
+    pdf.setFont('helvetica', 'bold');
+    pdf.text('PROFIL DOMINANT', margin + 5, y + 7);
+
+    pdf.setTextColor(26, 26, 26);
+    pdf.setFontSize(15);
+    pdf.text(profile.nom.toUpperCase(), margin + 5, y + 15);
+
+    pdf.setFont('helvetica', 'normal');
+    pdf.setFontSize(8.5);
+    pdf.setTextColor(60, 60, 60);
+    const descLines = pdf.splitTextToSize(profile.description, contentWidth - 12);
+    let dy = y + 22;
+    descLines.slice(0, 4).forEach(line => {
+      pdf.text(line, margin + 5, dy);
+      dy += 3.8;
+    });
+
+    pdf.setDrawColor(232, 229, 220);
+    pdf.line(margin + 5, y + 39, pageWidth - margin - 5, y + 39);
+
+    pdf.setTextColor(120, 120, 120);
+    pdf.setFontSize(7);
+    pdf.setFont('helvetica', 'bold');
+    pdf.text('FORCES', margin + 5, y + 44);
+    pdf.setFontSize(7);
+    pdf.text('ANGLE DE PROGRESSION', pageWidth / 2, y + 44);
+
+    pdf.setTextColor(40, 40, 40);
+    pdf.setFontSize(8);
+    pdf.setFont('helvetica', 'normal');
+    const forcesLines = pdf.splitTextToSize(profile.forces, contentWidth / 2 - 8);
+    forcesLines.slice(0, 2).forEach((line, i) => {
+      pdf.text(line, margin + 5, y + 49 + i * 3.5);
+    });
+    const angleLines = pdf.splitTextToSize(profile.angle, contentWidth / 2 - 8);
+    angleLines.slice(0, 2).forEach((line, i) => {
+      pdf.text(line, pageWidth / 2, y + 49 + i * 3.5);
+    });
+
+    y += 65;
+
+    // Tableau scores
+    sectionTitle('Scores par cercle');
+
+    CATEGORIES.forEach(cat => {
+      const score = scores[cat.id];
+      const level = getCercleLevel(score);
+      const rgb = hexToRgb(cat.color);
+
+      pdf.setFillColor(rgb.r, rgb.g, rgb.b);
+      pdf.rect(margin, y, 3, 11, 'F');
+
+      pdf.setTextColor(rgb.r, rgb.g, rgb.b);
+      pdf.setFont('helvetica', 'bold');
+      pdf.setFontSize(10);
+      pdf.text(`${cat.number}. ${cat.name}`, margin + 6, y + 5);
+
+      pdf.setFontSize(7.5);
+      pdf.setTextColor(120, 120, 120);
+      pdf.setFont('helvetica', 'normal');
+      pdf.text(level.label.toUpperCase(), margin + 6, y + 9.5);
+
+      // Score à droite
+      pdf.setTextColor(rgb.r, rgb.g, rgb.b);
+      pdf.setFont('helvetica', 'bold');
+      pdf.setFontSize(14);
+      pdf.text(`${score}`, pageWidth - margin - 12, y + 7, { align: 'right' });
+      pdf.setFontSize(8);
+      pdf.setTextColor(150, 150, 150);
+      pdf.text('/10', pageWidth - margin - 4, y + 7, { align: 'right' });
+
+      // Bar
+      pdf.setFillColor(232, 229, 220);
+      pdf.roundedRect(margin + 70, y + 3, 80, 2, 1, 1, 'F');
+      pdf.setFillColor(rgb.r, rgb.g, rgb.b);
+      const barW = 80 * (score / 10);
+      if (barW > 0) pdf.roundedRect(margin + 70, y + 3, barW, 2, 1, 1, 'F');
+
+      y += 13;
+    });
+
+    // ============================================================
+    // PAGE 3+ : Analyse détaillée par cercle
+    // ============================================================
+    pdf.addPage();
+    y = margin + 5;
+    sectionTitle('Analyse détaillée par cercle');
+
+    CATEGORIES.forEach((cat, idx) => {
+      const score = scores[cat.id];
+      const level = getCercleLevel(score);
+      const interpretation = cat.cercleInterpretation[level.key];
+      const rgb = hexToRgb(cat.color);
+
+      // Estimer l'espace nécessaire (~70mm minimum)
+      const gaps = cat.questions.map((q, i) => ({ q, checked: answers[`${cat.id}-${i}`] === true })).filter(it => !it.checked);
+      const neededSpace = 50 + (gaps.length * 8);
+
+      checkPageBreak(neededSpace);
+
+      // Header cercle
+      pdf.setFillColor(rgb.r, rgb.g, rgb.b);
+      pdf.circle(margin + 5, y + 4, 4, 'F');
+      pdf.setTextColor(255, 255, 255);
+      pdf.setFont('helvetica', 'bold');
+      pdf.setFontSize(10);
+      pdf.text(`${cat.number}`, margin + 5, y + 5.5, { align: 'center' });
+
+      pdf.setTextColor(rgb.r, rgb.g, rgb.b);
+      pdf.setFontSize(12);
+      pdf.text(cat.name.toUpperCase(), margin + 13, y + 5.5);
+
+      // Score
+      pdf.setFont('helvetica', 'bold');
+      pdf.setFontSize(13);
+      pdf.text(`${score}/10`, pageWidth - margin, y + 5.5, { align: 'right' });
+      pdf.setFontSize(7.5);
+      pdf.setTextColor(120, 120, 120);
+      pdf.text(level.label.toUpperCase(), pageWidth - margin, y + 10, { align: 'right' });
+
+      y += 13;
+
+      // Interprétation
+      pdf.setTextColor(80, 80, 80);
+      pdf.setFont('helvetica', 'normal');
+      pdf.setFontSize(8.5);
+      const interpLines = pdf.splitTextToSize(interpretation, contentWidth);
+      interpLines.forEach(line => {
+        checkPageBreak(5);
+        pdf.text(line, margin, y);
+        y += 4;
+      });
+      y += 3;
+
+      // Signaux faibles
+      checkPageBreak(8);
+      pdf.setTextColor(rgb.r, rgb.g, rgb.b);
+      pdf.setFont('helvetica', 'bold');
+      pdf.setFontSize(8);
+      pdf.text('SIGNAUX FAIBLES À SURVEILLER', margin, y);
+      y += 4;
+      pdf.setTextColor(60, 60, 60);
+      pdf.setFont('helvetica', 'normal');
+      pdf.setFontSize(8);
+      cat.signauxFaibles.forEach(s => {
+        checkPageBreak(5);
+        pdf.text('•', margin + 2, y);
+        const sLines = pdf.splitTextToSize(s, contentWidth - 6);
+        pdf.text(sLines[0], margin + 6, y);
+        y += 4;
+      });
+      y += 3;
+
+      // Leviers
+      checkPageBreak(8);
+      pdf.setTextColor(rgb.r, rgb.g, rgb.b);
+      pdf.setFont('helvetica', 'bold');
+      pdf.setFontSize(8);
+      pdf.text("LEVIERS D'ACTION", margin, y);
+      y += 4;
+      pdf.setTextColor(60, 60, 60);
+      pdf.setFont('helvetica', 'normal');
+      pdf.setFontSize(8);
+      cat.leviers.forEach(l => {
+        checkPageBreak(5);
+        pdf.text('•', margin + 2, y);
+        const lLines = pdf.splitTextToSize(l, contentWidth - 6);
+        pdf.text(lLines[0], margin + 6, y);
+        y += 4;
+      });
+      y += 3;
+
+      // Comportements non acquis
+      if (gaps.length > 0) {
+        checkPageBreak(8);
+        pdf.setTextColor(rgb.r, rgb.g, rgb.b);
+        pdf.setFont('helvetica', 'bold');
+        pdf.setFontSize(8);
+        pdf.text(`COMPORTEMENTS NON ACQUIS (${gaps.length}/10)`, margin, y);
+        y += 4;
+
+        gaps.forEach(item => {
+          checkPageBreak(10);
+          pdf.setTextColor(rgb.r, rgb.g, rgb.b);
+          pdf.setFont('helvetica', 'bold');
+          pdf.setFontSize(7.5);
+          pdf.text(`▸ ${item.q.label}`, margin + 2, y);
+          y += 3.5;
+
+          pdf.setTextColor(80, 80, 80);
+          pdf.setFont('helvetica', 'italic');
+          pdf.setFontSize(7.5);
+          const gLines = pdf.splitTextToSize(item.q.gap, contentWidth - 6);
+          gLines.forEach(line => {
+            checkPageBreak(4);
+            pdf.text(line, margin + 5, y);
+            y += 3.2;
+          });
+          y += 1;
+        });
+      }
+
+      y += 6;
+      // Séparateur
+      if (idx < CATEGORIES.length - 1) {
+        checkPageBreak(5);
+        pdf.setDrawColor(232, 229, 220);
+        pdf.line(margin, y, pageWidth - margin, y);
+        y += 5;
+      }
+    });
+
+    // ============================================================
+    // PAGE : Corrélations
+    // ============================================================
+    const correlations = computeCorrelations(scores);
+    if (correlations.length > 0) {
+      pdf.addPage();
+      y = margin + 5;
+      sectionTitle('Corrélations et zones de vigilance');
+
+      pdf.setTextColor(120, 120, 120);
+      pdf.setFont('helvetica', 'italic');
+      pdf.setFontSize(8.5);
+      pdf.text("Combinaisons de scores qui révèlent des risques systémiques.", margin, y);
+      y += 8;
+
+      correlations.forEach(c => {
+        const rgb = hexToRgb(c.iconColor);
+        checkPageBreak(22);
+
+        pdf.setFillColor(rgb.r, rgb.g, rgb.b);
+        pdf.rect(margin, y, 3, 18, 'F');
+
+        pdf.setTextColor(rgb.r, rgb.g, rgb.b);
+        pdf.setFont('helvetica', 'bold');
+        pdf.setFontSize(10);
+        pdf.text(c.title.toUpperCase(), margin + 6, y + 5);
+
+        pdf.setTextColor(60, 60, 60);
+        pdf.setFont('helvetica', 'normal');
+        pdf.setFontSize(8.5);
+        const cLines = pdf.splitTextToSize(c.text, contentWidth - 8);
+        let cY = y + 10;
+        cLines.forEach(line => {
+          pdf.text(line, margin + 6, cY);
+          cY += 3.5;
+        });
+
+        y += Math.max(22, cLines.length * 3.5 + 12);
+      });
+    }
+
+    // ============================================================
+    // PAGE : Plan d'action 90 jours
+    // ============================================================
+    pdf.addPage();
+    y = margin + 5;
+    sectionTitle("Plan d'action sur 90 jours");
+
+    pdf.setTextColor(120, 120, 120);
+    pdf.setFont('helvetica', 'italic');
+    pdf.setFontSize(8.5);
+    pdf.text("Trois niveaux de priorité dérivés des scores par cercle.", margin, y);
+    y += 8;
+
+    const sortedCercles = CATEGORIES.map(cat => ({ cat, score: scores[cat.id] })).sort((a, b) => a.score - b.score);
+    const priorities = [
+      { num: '1', color: '#F8412E', title: 'URGENCE — 30 PREMIERS JOURS', cercles: sortedCercles.slice(0, 2), nbActions: 3 },
+      { num: '2', color: '#FF6A00', title: 'CONSOLIDATION — MOIS 2 À 3', cercles: sortedCercles.slice(2, 4), nbActions: 2 },
+      { num: '3', color: '#5353BC', title: 'OPTIMISATION — AU-DELÀ', cercles: sortedCercles.slice(4, 6), nbActions: 1 }
+    ];
+
+    priorities.forEach(p => {
+      const rgb = hexToRgb(p.color);
+      checkPageBreak(30);
+
+      // Badge priorité
+      pdf.setFillColor(rgb.r, rgb.g, rgb.b);
+      pdf.circle(margin + 5, y + 5, 5, 'F');
+      pdf.setTextColor(255, 255, 255);
+      pdf.setFont('helvetica', 'bold');
+      pdf.setFontSize(11);
+      pdf.text(p.num, margin + 5, y + 7, { align: 'center' });
+
+      // Titre
+      pdf.setTextColor(rgb.r, rgb.g, rgb.b);
+      pdf.setFontSize(11);
+      pdf.text(p.title, margin + 14, y + 7);
+
+      y += 14;
+
+      // Actions
+      p.cercles.forEach(({ cat, score }) => {
+        const actions = (ACTIONS_PAR_CERCLE[cat.id] || []).slice(0, p.nbActions);
+        const catRgb = hexToRgb(cat.color);
+        actions.forEach(a => {
+          checkPageBreak(10);
+          pdf.setFillColor(catRgb.r, catRgb.g, catRgb.b);
+          pdf.rect(margin + 6, y - 1, 1.5, 8, 'F');
+
+          pdf.setTextColor(catRgb.r, catRgb.g, catRgb.b);
+          pdf.setFont('helvetica', 'bold');
+          pdf.setFontSize(8);
+          pdf.text(`${cat.name} (${score}/10)`, margin + 11, y + 2);
+
+          pdf.setTextColor(60, 60, 60);
+          pdf.setFont('helvetica', 'normal');
+          pdf.setFontSize(8);
+          const aLines = pdf.splitTextToSize(a, contentWidth - 14);
+          let aY = y + 5.5;
+          aLines.forEach(line => {
+            checkPageBreak(4);
+            pdf.text(line, margin + 11, aY);
+            aY += 3.3;
+          });
+          y += Math.max(9, aLines.length * 3.3 + 4);
+        });
+      });
+
+      y += 4;
+    });
+
+    // ============================================================
+    // PAGE : Formats d'intervention recommandés
+    // ============================================================
+    pdf.addPage();
+    y = margin + 5;
+    sectionTitle("Formats d'intervention recommandés");
+
+    pdf.setTextColor(120, 120, 120);
+    pdf.setFont('helvetica', 'italic');
+    pdf.setFontSize(8.5);
+    pdf.text("Modalités de travail adaptées au niveau de transformation à conduire.", margin, y);
+    y += 10;
+
+    let formatKey = total >= 38 ? 'haut' : (total >= 25 ? 'moyen' : 'bas');
+    const formats = FORMATS_INTERVENTION[formatKey];
+    formats.forEach(f => {
+      checkPageBreak(28);
+
+      pdf.setFillColor(26, 26, 26);
+      pdf.roundedRect(margin, y, contentWidth, 24, 2, 2, 'F');
+
+      pdf.setTextColor(255, 255, 255);
+      pdf.setFont('helvetica', 'bold');
+      pdf.setFontSize(11);
+      pdf.text(f.format.toUpperCase(), margin + 6, y + 7);
+
+      pdf.setTextColor(180, 180, 180);
+      pdf.setFont('helvetica', 'normal');
+      pdf.setFontSize(8);
+      pdf.text(f.duration, pageWidth - margin - 6, y + 7, { align: 'right' });
+
+      pdf.setTextColor(220, 220, 220);
+      pdf.setFontSize(8.5);
+      const fLines = pdf.splitTextToSize(f.desc, contentWidth - 12);
+      let fY = y + 13;
+      fLines.slice(0, 2).forEach(line => {
+        pdf.text(line, margin + 6, fY);
+        fY += 3.5;
+      });
+
+      y += 28;
+    });
+
+    // ============================================================
+    // PAGE FINALE : Rappel des 6 cercles + CTA
+    // ============================================================
+    pdf.addPage();
+    y = margin + 5;
+    sectionTitle('Les 6 cercles de la transformation managériale');
+
+    pdf.setFont('helvetica', 'normal');
+    pdf.setFontSize(8.5);
+    pdf.setTextColor(120, 120, 120);
+    const introLines = pdf.splitTextToSize(
+      "Les 6 cercles de l'innovation managériale répondent au besoin de disposer d'un chemin logique pour intégrer les transformations sociétales et culturelles. À mesure que vous vous éloignez du cercle central, vous rencontrez des difficultés croissantes dues à la volatilité, l'incertitude, la complexité et l'ambiguïté de l'environnement de travail.",
+      contentWidth
+    );
+    introLines.forEach(line => {
+      pdf.text(line, margin, y);
+      y += 4;
+    });
+    y += 5;
+
+    CATEGORIES.forEach(cat => {
+      checkPageBreak(32);
+      const rgb = hexToRgb(cat.color);
+      const rgbLight = hexToRgb(cat.colorLight);
+
+      pdf.setFillColor(rgbLight.r, rgbLight.g, rgbLight.b);
+      pdf.setDrawColor(rgb.r, rgb.g, rgb.b);
+      pdf.roundedRect(margin, y, contentWidth, 28, 2, 2, 'FD');
+
+      pdf.setFillColor(rgb.r, rgb.g, rgb.b);
+      pdf.circle(margin + 7, y + 8, 4.5, 'F');
+      pdf.setTextColor(255, 255, 255);
+      pdf.setFont('helvetica', 'bold');
+      pdf.setFontSize(10);
+      pdf.text(`${cat.number}`, margin + 7, y + 10, { align: 'center' });
+
+      pdf.setTextColor(rgb.r, rgb.g, rgb.b);
+      pdf.setFontSize(10);
+      pdf.text(cat.name.toUpperCase(), margin + 16, y + 10);
+
+      pdf.setTextColor(60, 60, 60);
+      pdf.setFont('helvetica', 'normal');
+      pdf.setFontSize(7.5);
+      const dLines = pdf.splitTextToSize(cat.description, contentWidth - 22);
+      let dY = y + 16;
+      dLines.slice(0, 3).forEach(line => {
+        pdf.text(line, margin + 16, dY);
+        dY += 3.2;
+      });
+
+      y += 31;
+    });
+
+    // CTA en bas
+    checkPageBreak(40);
+    y = pageHeight - 40;
+    pdf.setFillColor(26, 26, 26);
+    pdf.rect(0, y, pageWidth, 40, 'F');
+
+    pdf.setTextColor(255, 255, 255);
+    pdf.setFont('helvetica', 'bold');
+    pdf.setFontSize(12);
+    pdf.text('ALLER PLUS LOIN', margin, y + 12);
+
+    pdf.setFont('helvetica', 'normal');
+    pdf.setFontSize(9);
+    pdf.setTextColor(220, 220, 220);
+    pdf.text("Pour structurer une intervention sur la base de ce diagnostic", margin, y + 20);
+    pdf.text("(formation, atelier ou accompagnement managérial) :", margin, y + 25);
+
+    pdf.setTextColor(255, 255, 255);
+    pdf.setFont('helvetica', 'bold');
+    pdf.setFontSize(12);
+    pdf.text('benjaminchaminade.com', margin, y + 34);
+
+    // Numérotation des pages
+    const totalPages = pdf.internal.getNumberOfPages();
+    for (let i = 1; i <= totalPages; i++) {
+      pdf.setPage(i);
+      pdf.setTextColor(150, 150, 150);
+      pdf.setFont('helvetica', 'normal');
+      pdf.setFontSize(7);
+      pdf.text(`${i} / ${totalPages}`, pageWidth - margin, pageHeight - 6, { align: 'right' });
+    }
+
+    pdf.save(`diagnostic-consultant-transformation-manageriale-${new Date().toISOString().split('T')[0]}.pdf`);
+
+    btn.textContent = '✓ PDF téléchargé';
+    setTimeout(() => {
+      btn.textContent = originalText;
+      btn.disabled = false;
+    }, 2000);
+
+  } catch (err) {
+    console.error('Erreur PDF:', err);
+    alert('Une erreur est survenue lors de la génération du PDF. Réessayez.');
+    btn.textContent = originalText;
+    btn.disabled = false;
+  }
+}
+
+// Helper utilisé par le PDF pour reconstruire les corrélations
+function computeCorrelations(scores) {
+  const correlations = [];
+
+  if (scores.confiance <= 5 && scores.plaisir <= 5) {
+    correlations.push({
+      iconColor: '#F8412E',
+      title: "Risque de burn-out latent",
+      text: "La combinaison d'une confiance fragile et d'un climat dégradé crée les conditions silencieuses du burn-out. L'équipe ne se plaint pas, elle s'érode. Vigilance prioritaire."
+    });
+  }
+  if (scores.responsabilisation >= 7 && scores.plaisir <= 4) {
+    correlations.push({
+      iconColor: '#F8412E',
+      title: "Sur-engagement à haut coût humain",
+      text: "L'équipe est responsabilisée et engagée mais le climat ne suit pas. Configuration à risque : elle livre aujourd'hui, mais l'attrition arrive dans 6 à 12 mois."
+    });
+  }
+  if (scores.curiosite >= 7 && scores.confiance <= 4) {
+    correlations.push({
+      iconColor: '#F7CF0D',
+      title: "Innovation sur fondations fragiles",
+      text: "Forte curiosité mais confiance déficiente. Les initiatives partent dans tous les sens sans cap commun. L'innovation produite n'est pas appropriée par l'équipe."
+    });
+  }
+  if (scores.collaboration >= 7 && scores.responsabilisation <= 4) {
+    correlations.push({
+      iconColor: '#F7CF0D',
+      title: "Cohésion sans exigence",
+      text: "Forte collaboration mais peu de responsabilisation individuelle. Risque d'équipe sympathique mais peu performante. Travailler la clarté des engagements."
+    });
+  }
+  if (scores.creativite >= 7 && scores.curiosite <= 4) {
+    correlations.push({
+      iconColor: '#F7CF0D',
+      title: "Créativité endogène",
+      text: "L'équipe est créative mais ne se nourrit pas de l'extérieur. Les idées tournent en circuit fermé. Risque d'épuisement créatif et de réinvention permanente de la roue."
+    });
+  }
+  if (scores.confiance >= 7 && scores.responsabilisation >= 7 && scores.plaisir >= 7) {
+    correlations.push({
+      iconColor: '#23A06A',
+      title: "Fondations managériales solides",
+      text: "Le triptyque confiance-engagement-bien-être est en place. Vous disposez d'une base saine sur laquelle construire les dimensions plus exigeantes (curiosité, créativité)."
+    });
+  }
+  const allLow = Object.values(scores).every(s => s <= 4);
+  if (allLow) {
+    correlations.push({
+      iconColor: '#F8412E',
+      title: "Reconfiguration managériale nécessaire",
+      text: "Tous les cercles sont en retrait. La situation appelle une reconfiguration profonde plutôt que des ajustements ponctuels. Commencer impérativement par la confiance avant tout autre chantier."
+    });
+  }
+  const allMid = Object.values(scores).every(s => s >= 4 && s <= 7);
+  const variance = computeVariance(Object.values(scores));
+  if (allMid && variance < 1.5) {
+    correlations.push({
+      iconColor: '#5353BC',
+      title: "Profil équilibré sans dominante",
+      text: "Aucun cercle n'est dramatiquement faible mais aucun n'est non plus pleinement maîtrisé. Identifier 1 ou 2 cercles à investir prioritairement plutôt que de tout faire avancer en parallèle."
+    });
+  }
+  return correlations;
+}
+
+function hexToRgb(hex) {
+  const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+  return result ? {
+    r: parseInt(result[1], 16),
+    g: parseInt(result[2], 16),
+    b: parseInt(result[3], 16)
+  } : { r: 0, g: 0, b: 0 };
+}
+</script>
+
+</body>
+</html>
